@@ -178,6 +178,58 @@
                             </div>
                         </div>
                     </section>
+
+                    {/* SVG Central Control Video Section */}
+                    <section id="svg-control" className="py-24 bg-slate-900 relative border-t border-slate-800">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                            <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                                <div className="mb-12 lg:mb-0" data-aos="fade-right">
+                                    <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-black/50">
+                                        <video 
+                                            src="gaas_mvp.webm" 
+                                            className="w-full h-auto aspect-video object-cover" 
+                                            autoPlay 
+                                            loop 
+                                            muted 
+                                            controls
+                                        >
+                                            您的瀏覽器不支援影片播放。
+                                        </video>
+                                    </div>
+                                </div>
+                                <div data-aos="fade-left">
+                                    <div className="inline-flex items-center justify-center p-2 bg-rose-900/40 rounded-lg mb-6 border border-rose-500/30">
+                                        <span className="text-rose-400 font-bold px-3 tracking-wider text-xs uppercase">即時裁決展示</span>
+                                    </div>
+                                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 tracking-tight">SVG 中控系統</h2>
+                                    
+                                    <div className="space-y-4 text-slate-300 leading-relaxed text-sm">
+                                        <p>
+                                            本影片為 SVG 於線上 (inline) 運行時的即時裁決畫面。SVG 以雙 PHY 架構實體串接於指令路徑上 (入口 svglan1 擷取 NPU 指令、出口 svglan2 送出)，閘門狀態為 ONLINE，硬體獨立於 AI 系統之外。
+                                        </p>
+                                        <p>
+                                            畫面中每一條 NPU 指令均經 FPGA 硬體邏輯即時裁決，並顯示完整判斷依據。例如：
+                                        </p>
+                                        <ul className="list-disc pl-5 space-y-2 text-slate-400">
+                                            <li>「馬達轉速 498rpm」對照規則「≥500rpm」→ <strong className="text-rose-400">BLOCK</strong> (低於下限，阻斷)</li>
+                                            <li>「夾取力度 88N」符合規則 (≤100N)→ <strong className="text-emerald-400">PASS</strong> (放行)</li>
+                                            <li>「夾取力度 113N」超出規則 (≤100N)→ <strong className="text-rose-400">BLOCK</strong> (阻斷)</li>
+                                        </ul>
+                                        <p>
+                                            累計已裁決等等。右側封包解讀區可回溯每一次裁決的完整證據鏈：NPU 入口原始封包、欄位解析、違規碼 (violation_code)，以及該次裁決所依據之規則庫 SHA-256 指紋 (407f4c4c...)，用以驗證線上規則庫與燒錄版本一致。
+                                        </p>
+                                        <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 mt-6 shadow-inner">
+                                            <p className="font-medium text-slate-200">
+                                                <span className="text-rose-400 mr-2 font-bold">關鍵在於：</span>
+                                                通過裁決 (PASS) 的封包才會實體出現於出口線路；被阻斷 (BLOCK) 的封包在閘門即消失，物理上不存在於下游線路。這並非軟體層的「標記攔截」，而是硬體層的物理阻斷——被判定為違規的 AI 指令，根本上無法抵達機台。
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                 </div>
             );
         };
