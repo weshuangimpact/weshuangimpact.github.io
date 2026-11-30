@@ -3,450 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WesmartAI | Trusted Intelligence Integration</title>
-    
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
-
-    <style>
-        /* Global Styles */
-        body { font-family: 'Inter', sans-serif; overflow-x: hidden; transition: background-color 0.5s ease; }
-        /* Animations */
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
-        .parallax-bg { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
-        /* Glass Effects */
-        .glass-card { background: rgba(30, 41, 59, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(12px); }
-        /* Text Gradients */
-        .tech-gradient-text { background: linear-gradient(to right, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .accent-gradient { background: linear-gradient(135deg, #2563eb, #10b981); }
-        /* Page Transition */
-        .page-enter { animation: fadeIn 0.6s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        /* Image Preview Styles */
-        .preview-container {
-            cursor: zoom-in;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .preview-container:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.2);
-        }
-        #imageModal {
-            backdrop-filter: blur(8px);
-            transition: all 0.3s ease;
-        }
-    </style>
+    <title>WesmartAI | SVG (Silicon Verdict Gate)</title>
+    <meta name="description" content="WesmartAI builds SVG (Silicon Verdict Gate): an independent hardware gate that gives every AI command an independent hardware verdict.">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://wesmartai.net/index2.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="antialiased selection:bg-blue-500/30">
-    <div id="root"></div>
+<body data-lang="en" data-page="home" data-alt="index2.html">
+<div id="site-header"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-
-        const Icon = ({ path, size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
-                {path}
-            </svg>
-        );
-
-        const Icons = {
-            ShieldCheck: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z m-3 10 2 2 4-4" />,
-            ArrowRight: <g><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></g>,
-            Cpu: <g><rect x="4" y="4" width="16" height="16" rx="2" ry="2" /><rect x="9" y="9" width="6" height="6" /><line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" /><line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" /><line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="14" x2="23" y2="14" /><line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="14" x2="4" y2="14" /></g>,
-            Lock: <g><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></g>,
-            Zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
-            Server: <g><rect x="2" y="2" width="20" height="8" rx="2" ry="2" /><rect x="2" y="14" width="20" height="8" rx="2" ry="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" /></g>,
-            Car: <g><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9L2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></g>,
-            Target: <g><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g>,
-            Activity: <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />,
-            BookOpen: <g><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></g>,
-            Layers: <g><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></g>
-        };
-
-        const WIcon = ({ name, className, size }) => <Icon path={Icons[name]} className={className} size={size} />;
-
-        const Footer = () => (
-            <footer className="bg-[#070b14] border-t border-slate-800 pt-16 pb-8 text-slate-400">
-                <div className="max-w-7xl mx-auto px-6">
-                    <div className="grid md:grid-cols-3 gap-8 mb-12">
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">WesmartAI</h4>
-                            <p className="text-sm leading-relaxed mb-4">
-                                Making Trust Transparent.<br/>
-                                Silicon-level physical isolation: The ultimate compliance defense for Physical AI.
-                            </p>
-                        </div>
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">Contact</h4>
-                            <ul className="space-y-2 text-sm">
-                                <li><i className="fas fa-map-marker-alt mr-2 w-4 text-center"></i>1F., No. 68, Guangming St., Jiali Dist., Tainan City 722009, Taiwan (R.O.C.)</li>
-                                <li><i className="fas fa-phone mr-2 w-4 text-center"></i>+886-912-310570</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">Explore</h4>
-                            <ul className="space-y-2 text-sm">
-                                <li><a href="index.html" className="hover:text-blue-400 transition text-left block">Corporate Home</a></li>
-                                <li><a href="ohacss.html" className="hover:text-blue-400 transition text-left block">GaaS Platform</a></li>
-                                <li><a href="report.html" className="hover:text-blue-400 transition text-left block">Prototype Verification Report</a></li>
-                                <li><a href="tech-dd.html" className="hover:text-blue-400 transition text-left block">Tech DD</a></li>
-                                <li><a href="rtl-wrapper.html" className="hover:text-blue-400 transition text-left block">RTL Wrapper</a></li>
-                                <li><a href="founder.html" className="hover:text-blue-400 transition text-left block">About Founder</a></li>
-                                <li className="pt-2"><a href="index2.html" className="text-blue-400 hover:text-blue-300 font-bold transition text-left block flex items-center gap-2"><i className="fas fa-globe"></i> 繁體中文 (TW)</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
-                        <p>&copy; 2026 WesmartAI Co., Ltd. All rights reserved.</p>
-                        <p className="mt-2 md:mt-0">UBN: 42917004</p>
-                    </div>
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container split">
+            <div class="reveal">
+                <div class="hero__badges">
+                    <span class="badge badge--green">Pure-Hardware Verdict</span>
+                    <span class="badge">100% Physically Enforced Blocking</span>
+                    <span class="badge">1,000,000-Run Stress Test: Zero Misjudgments</span>
                 </div>
-            </footer>
-        );
-
-        const CorporatePage = () => {
-            useEffect(() => {
-                document.body.style.backgroundColor = "#0b1120";
-                AOS.init({ once: true, offset: 50, duration: 800, easing: 'ease-out-cubic' });
-            }, []);
-
-            return (
-                <div className="text-slate-200 page-enter">
-                    {/* Navbar */}
-                    <nav className="fixed w-full top-0 z-50 glass-nav border-b border-white/5 transition-all">
-                        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                            <a href="index.html" className="flex items-center gap-3 cursor-pointer">
-                                <div className="w-8 h-8 accent-gradient rounded flex items-center justify-center shadow-lg shadow-blue-500/20">
-                                    <span className="font-bold text-white">W</span>
-                                </div>
-                                <div>
-                                    <div className="font-bold text-lg tracking-tight text-white">WesmartAI</div>
-                                    <div className="text-[10px] text-slate-400 uppercase tracking-widest">WesmartAI Co., Ltd.</div>
-                                </div>
-                            </a>
-                            <div className="hidden md:flex text-sm font-medium text-slate-300 gap-8 items-center">
-                                <span className="text-blue-400 cursor-pointer">Architecture</span>
-                                <a href="ohacss.html" className="hover:text-white transition">GaaS Platform</a>
-                                <a href="report.html" className="hover:text-white transition">Verification Report</a>
-                                <a href="tech-dd.html" className="hover:text-white transition">Tech DD</a>
-                                <a href="rtl-wrapper.html" className="hover:text-white transition">RTL Wrapper</a>
-                                <a href="founder.html" className="hover:text-white transition">Founder</a>
-                                <a href="index2.html" className="px-3 py-1 rounded-full border border-slate-600 hover:bg-slate-800 hover:text-white transition text-xs font-bold tracking-wider">TW</a>
-                            </div>
-                        </div>
-                    </nav>
-
-                    {/* Hero Section */}
-                    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden parallax-bg" style={{backgroundImage: "url('https://images.unsplash.com/photo-1518985289551-03db364ea22c?auto=format&fit=crop&w=1920&q=80')"}}>
-                        <div className="absolute inset-0 bg-[#0b1120]/85 backdrop-blur-[2px]"></div>
-                        
-                        <div className="relative z-10 max-w-7xl mx-auto px-6">
-                            <div className="absolute top-0 right-0 -z-10 opacity-20 pointer-events-none">
-                                <div className="w-[600px] h-[600px] bg-blue-600/30 blur-[120px] rounded-full"></div>
-                            </div>
-                            
-                            <div className="grid lg:grid-cols-2 gap-12 items-center">
-                                <div data-aos="fade-right">
-                                    <div className="flex flex-wrap gap-2 mb-6">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                                            <WIcon name="Cpu" size={14} />
-                                            <span>Prototype Verified</span>
-                                        </div>
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/60 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                                            <WIcon name="Zap" size={14} />
-                                            <span>Zero OS Jitter</span>
-                                        </div>
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-900/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                                            <WIcon name="ShieldCheck" size={14} />
-                                            <span>EU AI Act Ready</span>
-                                        </div>
-                                    </div>
-                                    
-                                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] mb-6 drop-shadow-lg">
-                                        Hardware-Enforced Governance for <br/>
-                                        <span className="tech-gradient-text drop-shadow-md">Physical AI Devices.</span>
-                                    </h1>
-                                    <p className="text-lg md:text-xl text-slate-300 leading-relaxed mb-8 drop-shadow">
-                                        A physical customs gate engineered for high-risk physical AI: SVG (Silicon Verdict Gate). We eliminate the fatal gap in the underlying architecture, forcing probabilistic hallucinations to converge into the absolute deterministic commands demanded by safety regulations.
-                                    </p>
-                                    <div className="flex flex-col sm:flex-row gap-4">
-                                        <a href="#prototype-data" className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 border border-blue-500/50">
-                                            Explore Verified Data <WIcon name="ArrowRight" size={18} />
-                                        </a>
-                                        <a href="founder.html" className="px-6 py-3.5 glass-card hover:bg-slate-800 text-slate-200 font-medium rounded-lg transition text-center shadow-lg">
-                                            Meet the Founder
-                                        </a>
-                                    </div>
-                                </div>
-                                <div className="relative" data-aos="fade-left">
-                                    <video autoPlay loop muted playsInline controls className="w-full h-auto rounded-2xl border border-slate-600/50 shadow-2xl bg-slate-800/80 backdrop-blur-sm">
-                                        <source src="./ceo.mp4" type="video/mp4" />
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Design Philosophy / EU AI Act Section */}
-                    <section className="py-24 bg-[#0a0f1c] relative border-t border-white/5">
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="text-center mb-16" data-aos="fade-up">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-900/30 border border-rose-700/50 text-rose-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                    The Impending Standard
-                                </div>
-                                <h2 className="text-4xl md:text-5xl font-black text-white mb-6">The Definitive Hardware Solution for EU AI Act Compliance</h2>
-                                <p className="text-slate-300 max-w-4xl mx-auto leading-relaxed text-xl md:text-2xl font-medium">
-                                    Pure software defenses have reached their physical and regulatory limits. SVG is currently the only ultimate hardware defense in the market that achieves both international regulatory compliance and the safe physical deployment of AI.
-                                </p>
-                            </div>
-
-                            <div className="grid md:grid-cols-3 gap-8">
-                                {/* Article 14 */}
-                                <div className="glass-card p-8 rounded-2xl border border-blue-500/20 hover:border-blue-500/50 transition-all group" data-aos="fade-up" data-aos-delay="100">
-                                    <div className="w-14 h-14 rounded-lg bg-blue-900/30 flex items-center justify-center text-blue-400 mb-6 border border-blue-700/50 group-hover:scale-110 transition-transform">
-                                        <WIcon name="Target" size={28} />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-white mb-4">Article 14:<br/>Human Oversight</h3>
-                                    <p className="text-slate-300 text-base leading-relaxed">
-                                        Acting as an independent physical layer between the NPU and Safety PLC, SVG blocks out-of-bounds commands before they reach actuators, instantly cutting AI output and triggering native Fail-Safe mechanisms.
-                                    </p>
-                                </div>
-                                
-                                {/* Article 12 */}
-                                <div className="glass-card p-8 rounded-2xl border border-emerald-500/20 hover:border-emerald-500/50 transition-all group" data-aos="fade-up" data-aos-delay="200">
-                                    <div className="w-14 h-14 rounded-lg bg-emerald-900/30 flex items-center justify-center text-emerald-400 mb-6 border border-emerald-700/50 group-hover:scale-110 transition-transform">
-                                        <WIcon name="Server" size={28} />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-white mb-4">Article 12:<br/>Record-Keeping</h3>
-                                    <p className="text-slate-300 text-base leading-relaxed">
-                                        Hardware forcibly writes every adjudication record. Bypassing the OS entirely, logs cannot be tampered with or lost during system crashes. All records synchronously generate a Hash 256 cryptographic evidence chain.
-                                    </p>
-                                </div>
-
-                                {/* Article 15 */}
-                                <div className="glass-card p-8 rounded-2xl border border-purple-500/20 hover:border-purple-500/50 transition-all group" data-aos="fade-up" data-aos-delay="300">
-                                    <div className="w-14 h-14 rounded-lg bg-purple-900/30 flex items-center justify-center text-purple-400 mb-6 border border-purple-700/50 group-hover:scale-110 transition-transform">
-                                        <WIcon name="ShieldCheck" size={28} />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-white mb-4">Article 15:<br/>Cybersecurity</h3>
-                                    <p className="text-slate-300 text-base leading-relaxed">
-                                        Completely OS-free, reducing the attack surface to near zero and eliminating core vulnerabilities. Deterministic adjudication natively resists the structural risks brought by AI hallucinations and non-deterministic outputs.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Global IP Strategy / Patent Timeline */}
-                    <section className="py-24 bg-[#070b14] relative border-t border-white/5">
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="text-center mb-16" data-aos="fade-up">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-900/30 border border-blue-700/50 text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                    Global IP Strategy
-                                </div>
-                                <h2 className="text-3xl md:text-4xl font-black text-white mb-4">Patent Evolution & Legal Moat</h2>
-                                <p className="text-slate-400 max-w-3xl mx-auto leading-relaxed text-lg">
-                                    4 core invention patents establish a comprehensive structural defense boundary for AI governance. We have obtained a <strong>TIPO Granted Patent</strong> (No. I923536) and are in active <strong>USPTO PPH</strong> fast-track review.
-                                </p>
-                            </div>
-
-                            <div className="grid lg:grid-cols-2 gap-12 items-center">
-                                <div data-aos="fade-right">
-                                    <div className="preview-container relative group rounded-2xl overflow-hidden cursor-pointer" onClick={() => window.openModal('patent.jpg')}>
-                                        <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                                        <div className="relative bg-slate-900 rounded-2xl overflow-hidden border border-slate-700">
-                                            <img 
-                                                src="patent.jpg" 
-                                                alt="Patent Evolution Timeline" 
-                                                className="w-full h-auto shadow-2xl object-cover bg-slate-800/50" 
-                                                onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='20' fill='%2364748b'%3E[patent.jpg] Patent Timeline Image%3C/text%3E%3C/svg%3E" }} 
-                                            />
-                                            <div className="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                                <div className="bg-slate-900/90 px-4 py-2 rounded-full border border-blue-400/50 text-blue-400 text-sm font-bold flex items-center shadow-lg">
-                                                    <i className="fas fa-search-plus mr-2"></i> Click to Enlarge Timeline
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div className="space-y-6" data-aos="fade-left">
-                                    <div className="glass-card p-6 rounded-xl border border-emerald-500/30 relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-3 py-1 rounded-bl-lg">GRANTED (TIPO 2026/3)</div>
-                                        <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><WIcon name="BookOpen" size={18} className="text-emerald-400" /> P1 / P2: Pre-Anchoring & Full-Chain Linkage</h3>
-                                        <p className="text-sm text-slate-300 leading-relaxed">Defined the 'Starting Point' and 'Integrity' of AI evidence, ensuring inference inputs, behaviors, and outputs are immutably linked throughout the entire process.</p>
-                                    </div>
-                                    
-                                    <div className="glass-card p-6 rounded-xl border border-slate-700">
-                                        <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><WIcon name="Cpu" size={18} className="text-slate-400" /> P3: Software Adjudication</h3>
-                                        <p className="text-sm text-slate-400 leading-relaxed">Defined the 'Software Gate' for AI outputs, covering any security intermediary system that adopts independent trust boundaries and deterministic rule adjudication.</p>
-                                    </div>
-                                    
-                                    <div className="glass-card p-6 rounded-xl border border-blue-500/40 shadow-[0_0_20px_rgba(59,130,246,0.15)] relative">
-                                        <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(59,130,246,0.8)]"><i className="fas fa-bolt text-white text-xs"></i></div>
-                                        <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2 pl-4"><WIcon name="Lock" size={18} className="text-blue-400" /> P4: Hardware Physical Isolation</h3>
-                                        <p className="text-sm text-slate-300 leading-relaxed pl-4">Defined the 'Hardware Gate' for AI outputs. Any unidirectional SoC design that blocks and regularizes AI outputs at the chip level via hardware falls into this scope.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* NEW SECTION: Prototype Verified Data */}
-                    <section id="prototype-data" className="py-24 relative overflow-hidden bg-[#080d1a] border-t border-blue-900/30">
-                        <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-b from-blue-900/10 to-transparent pointer-events-none"></div>
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-up">
-                                <div>
-                                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-900/30 border border-blue-700/50 text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                        Verified Engineering Data
-                                    </div>
-                                    <h2 className="text-3xl md:text-4xl font-black text-white mb-3">Product Prototype Verified Data</h2>
-                                    <p className="text-slate-400 max-w-2xl">The core logic has successfully crossed the development chasm, passing physical hard-core data verification on the prototype platform, thoroughly eliminating core technological implementation risks.</p>
-                                </div>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {/* Latency */}
-                                <div className="glass-card p-6 rounded-xl border border-blue-500/30 hover:border-blue-400 transition-all text-center group bg-gradient-to-b from-slate-800/60 to-slate-900/80 shadow-[0_0_20px_rgba(59,130,246,0.1)]" data-aos="fade-up" data-aos-delay="100">
-                                    <div className="text-4xl font-black text-blue-400 mb-3 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                                        111 <span className="text-xl">ns</span>
-                                    </div>
-                                    <div className="text-sm font-bold text-white mb-2 uppercase tracking-wide">Ultra-Fast Physical Interception</div>
-                                    <p className="text-xs text-blue-100/60">1.3 million times faster than a blink, forcefully cutting off anomalous commands before they reach the machine.</p>
-                                </div>
-
-                                {/* 4096 Rules */}
-                                <div className="glass-card p-6 rounded-xl border border-blue-500/30 hover:border-blue-400 transition-all text-center group bg-gradient-to-b from-slate-800/60 to-slate-900/80 shadow-[0_0_20px_rgba(59,130,246,0.1)]" data-aos="fade-up" data-aos-delay="200">
-                                    <div className="text-4xl font-black text-blue-400 mb-3 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                                        4096
-                                    </div>
-                                    <div className="text-sm font-bold text-white mb-2 uppercase tracking-wide">Rules Macro</div>
-                                    <p className="text-xs text-blue-100/60">Supports up to 4096 safety rules with minimal logic resource utilization on entry-level chips.</p>
-                                </div>
-
-                                {/* Timing Violation */}
-                                <div className="glass-card p-6 rounded-xl border border-blue-500/30 hover:border-blue-400 transition-all text-center group bg-gradient-to-b from-slate-800/60 to-slate-900/80 shadow-[0_0_20px_rgba(59,130,246,0.1)]" data-aos="fade-up" data-aos-delay="300">
-                                    <div className="text-4xl font-black text-blue-400 mb-3 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                                        TNS=0
-                                    </div>
-                                    <div className="text-sm font-bold text-white mb-2 uppercase tracking-wide">Zero Timing Violations</div>
-                                    <p className="text-xs text-blue-100/60">Physical circuit verification shows zero timing violations, ensuring hardware adjudication is absolutely correct with no room for error.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* NEW SECTION: Deployment Roadmap & Business Models */}
-                    <section id="deployment-roadmap" className="py-24 bg-[#0a101d] border-t border-white/5 relative overflow-hidden">
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="text-center mb-16" data-aos="fade-up">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-900/30 border border-purple-700/50 text-purple-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                    Go-To-Market & Roadmap
-                                </div>
-                                <h2 className="text-3xl md:text-4xl font-black text-white mb-4">Commercial Deployment Models</h2>
-                                <p className="text-slate-400 max-w-2xl mx-auto">From immediate hardware sales bridging the compliance gap, to building a compliance instruction database, and ultimately monopolizing the AI underlying standard via IP licensing.</p>
-                            </div>
-                            
-                            <div className="grid lg:grid-cols-3 gap-8">
-                                {/* Centralized SVG */}
-                                <div className="glass-card rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all flex flex-col group" data-aos="fade-up" data-aos-delay="100">
-                                    <div className="h-48 overflow-hidden relative cursor-pointer" onClick={() => window.openModal('jpg20.jpg', 'Centralized SVG Deployment')}>
-                                        <div className="absolute inset-0 bg-purple-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                                        <img src="jpg20.jpg" alt="Centralized SVG" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='16' fill='%2364748b'%3E[jpg20.jpg] Centralized SVG%3C/text%3E%3C/svg%3E" }} />
-                                    </div>
-                                    <div className="p-8 flex-1 flex flex-col">
-                                        <h3 className="text-xl font-bold text-white mb-3">Centralized SVG</h3>
-                                        <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                                            Designed for the brain layer of smart factories. Deployed in control rooms or network backbones, acting as the ultimate "Commander-Level" safety compliance core for the entire production line.
-                                        </p>
-                                        <div className="text-xs font-bold text-purple-400 uppercase tracking-widest border-t border-slate-700 pt-4">Unit Price: NT$ 100,000 (Inc. System Implementation)</div>
-                                    </div>
-                                </div>
-                                
-                                {/* Edge SVG */}
-                                <div className="glass-card rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all flex flex-col group" data-aos="fade-up" data-aos-delay="200">
-                                    <div className="h-48 overflow-hidden relative cursor-pointer" onClick={() => window.openModal('jpg21.jpg', 'Edge SVG Deployment')}>
-                                        <div className="absolute inset-0 bg-purple-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                                        <img src="jpg21.jpg" alt="Edge SVG" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='16' fill='%2364748b'%3E[jpg21.jpg] Edge SVG%3C/text%3E%3C/svg%3E" }} />
-                                    </div>
-                                    <div className="p-8 flex-1 flex flex-col">
-                                        <h3 className="text-xl font-bold text-white mb-3">Edge SVG</h3>
-                                        <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                                            Micro external hardware tailored for endpoint devices. Easily attaches to various mobile platforms and automation equipment, such as AGVs, AMRs, drones, autonomous vehicles, and precision robotic arms.
-                                        </p>
-                                        <div className="text-xs font-bold text-purple-400 uppercase tracking-widest border-t border-slate-700 pt-4">Proprietary Tech/HW/SW/IP: High Margin Product</div>
-                                    </div>
-                                </div>
-                                
-                                {/* SoC IP */}
-                                <div className="glass-card rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all flex flex-col group" data-aos="fade-up" data-aos-delay="300">
-                                    <div className="h-48 overflow-hidden relative cursor-pointer" onClick={() => window.openModal('jpg22.jpg', 'Silicon IP SoC Integration')}>
-                                        <div className="absolute inset-0 bg-purple-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                                        <img src="jpg22.jpg" alt="Silicon IP" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='16' fill='%2364748b'%3E[jpg22.jpg] Silicon IP%3C/text%3E%3C/svg%3E" }} />
-                                    </div>
-                                    <div className="p-8 flex-1 flex flex-col">
-                                        <h3 className="text-xl font-bold text-white mb-3">Silicon IP (SoC)</h3>
-                                        <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                                            The endgame strategy. Pushing SVG logic from an external add-on to a global standard, integrating directly into the bottom layer of semiconductor giants' chips, making every AI chip compliant out-of-the-box.
-                                        </p>
-                                        <div className="text-xs font-bold text-purple-400 uppercase tracking-widest border-t border-slate-700 pt-4">Licensing + Royalties</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                <h1>Hardware-Enforced Governance for <span class="gradient-text">Physical AI Devices.</span></h1>
+                <p class="lead">An independent hardware gate engineered for high-risk physical AI: SVG (Silicon Verdict Gate). We eliminate the fatal gap in the underlying architecture, forcing probabilistic hallucinations to converge into the deterministic commands demanded by safety regulations.</p>
+                <div class="btn-row">
+                    <a class="btn btn--primary" href="#validation">See the Validation
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                    <a class="btn btn--ghost" href="founder.html">Meet the CEO</a>
                 </div>
-            );
-        };
+            </div>
+            <div class="hero__media reveal">
+                <video autoplay loop muted playsinline controls preload="metadata">
+                    <source src="ceo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
 
-        const App = () => {
-            return (
-                <>
-                    <CorporatePage />
-                    <Footer />
-                    {/* Image Modal */}
-                    <div id="imageModal" className="fixed inset-0 z-[100] hidden bg-black/95 flex-col justify-center items-center p-4" style={{backdropFilter: 'blur(8px)', transition: 'all 0.3s ease'}}>
-                        <span className="absolute top-6 right-8 text-white text-4xl cursor-pointer hover:text-red-500 transition" onClick={() => {
-                            document.getElementById('imageModal').classList.add('hidden');
-                            document.body.style.overflow = 'auto';
-                        }}>&times;</span>
-                        <img id="modalImage" className="max-w-full max-h-[85vh] object-contain rounded-lg border-2 border-slate-700 shadow-2xl" src="" />
-                        <p id="modalCaption" className="mt-6 text-slate-300 text-lg font-bold"></p>
+    <!-- Solution / EU AI Act -->
+    <section class="section section--alt" id="solution">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">The Impending Standard</span>
+                <h2>A Hardware Solution for EU AI Act Compliance</h2>
+                <p class="lead">Pure software defenses have reached their physical and regulatory limits. SVG is an independent hardware gate built to support both international regulatory compliance and the safe physical deployment of AI.</p>
+            </div>
+            <div class="grid-3">
+                <article class="card reveal">
+                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                    <h3>Article 14: Human Oversight</h3>
+                    <p class="muted">Acting as an independent physical layer between the NPU and the Safety PLC, SVG blocks out-of-bounds commands before they reach actuators, instantly cutting AI output and triggering native fail-safe mechanisms.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon-box icon-box--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+                    <h3>Article 12: Record-Keeping</h3>
+                    <p class="muted">Hardware forcibly writes every verdict record. Bypassing the OS entirely, logs cannot be tampered with or lost during system crashes. Every record synchronously generates a cryptographic evidence chain.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                    <h3>Article 15: Cybersecurity</h3>
+                    <p class="muted">Completely OS-free, reducing the attack surface to near zero and eliminating core vulnerabilities. Deterministic verdicts natively resist the structural risks brought by AI hallucinations and non-deterministic outputs.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patents -->
+    <section class="section section--deep" id="patents">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Patents</span>
+                <h2>Four Core Invention Patents</h2>
+                <p class="lead">Four core invention patents have been approved. Together they form the WesmartAI Safety Governance Platform.</p>
+            </div>
+            <div class="grid-4">
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">Patent No. I923536</div>
+                    <h3>AI Agent Collaborative Evidence Chain</h3>
+                    <ul class="check-list small">
+                        <li>Real-time generation of cryptographic evidence</li>
+                        <li>Multi-agent decision evidence chain</li>
+                        <li>AI agent governance reports</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">Approved</span><span class="tag">U.S. accelerated examination in progress</span></div>
+                </article>
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">Patent No. I934835</div>
+                    <h3>AI Flight Recorder</h3>
+                    <ul class="check-list small">
+                        <li>Real-time recording of complete commands</li>
+                        <li>Reconstructable records with cryptographic encryption</li>
+                        <li>Traceable accountability and decisions</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">Approved</span><span class="tag">U.S. accelerated examination in progress</span></div>
+                </article>
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">Patent No. I941542</div>
+                    <h3>AI Hardware-Isolated Verdict Architecture</h3>
+                    <ul class="check-list small">
+                        <li>Physically isolated safety hardware</li>
+                        <li>Deterministic hardware verdicts</li>
+                        <li>Non-rollback hardware evidence preservation</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">Approved</span><span class="tag">U.S. accelerated examination in progress</span></div>
+                </article>
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">Application No. 115100227 (allowed; certificate pending)</div>
+                    <h3>AI Out-of-Band Safety Governance Architecture</h3>
+                    <ul class="check-list small">
+                        <li>Independent trust boundary with out-of-band isolated deployment</li>
+                        <li>Deterministic governance verdicts and output control</li>
+                        <li>Replayable archiving and independent third-party verification</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">Allowed</span><span class="tag">U.S. filing in progress (accelerated examination)</span></div>
+                </article>
+            </div>
+            <div class="flow-strip reveal">
+                <span class="flow-strip__node">AI commands / input</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__core">SVG</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__node">Authorized agent execution</span>
+                <p class="flow-strip__note">Only commands that pass the SVG verdict and are authorized are released. Human-in-the-Loop (HITL) governance: humans define the safety rules and AI agent compliance policies, and can stop or intervene at any time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Validation -->
+    <section class="section" id="validation">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--green">Validation</span>
+                <h2>SVG One-Million-Run Stress Test: Zero Misjudgments</h2>
+                <p class="lead">With rules correctly configured, SVG ran 1,000,000 consecutive executions with zero misjudgments.</p>
+            </div>
+            <div class="grid-3">
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">1,000,000</div>
+                    <div class="stat__label">Consecutive Executions</div>
+                    <p class="muted small">With rules correctly configured: 1,000,000 consecutive executions, zero misjudgments.</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">Pure Hardware</div>
+                    <div class="stat__label">Pure-Hardware Verdict</div>
+                    <p class="muted small">Independent of the operating system and the AI model, SVG intercepts command drift and dangerous output at the physical layer.</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">100%</div>
+                    <div class="stat__label">Physically Enforced Blocking</div>
+                    <p class="muted small">Only commands that pass the SVG verdict and are authorized are released.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business model -->
+    <section class="section section--alt" id="business">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Business Model</span>
+                <h2>Business Model</h2>
+                <p class="lead">Sales plus licensing: two paths advancing in parallel.</p>
+            </div>
+            <div class="grid-3">
+                <article class="card card--flush reveal">
+                    <div class="card__media"><img src="jpg21.jpg" alt="SVG hardware attached to an autonomous mobile platform" loading="lazy"></div>
+                    <div class="card__body">
+                        <h3>Hardware Solution</h3>
+                        <p class="muted small">Generating cash flow</p>
+                        <ul class="def-list">
+                            <li><strong>Target customers:</strong>End users, such as robot makers, FinTech companies and financial groups</li>
+                            <li><strong>Revenue:</strong>Hardware purchase, enterprise private-deployment licenses, compliance consulting and implementation fees</li>
+                        </ul>
+                        <div class="card__footer">NT$100,000 per unit + service hours</div>
                     </div>
-                </>
-            );
-        };
+                </article>
+                <article class="card card--flush reveal">
+                    <div class="card__media card__media--pattern" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+                    <div class="card__body">
+                        <h3>Technology Transfer &amp; Channels</h3>
+                        <p class="muted small">Scaling up</p>
+                        <ul class="def-list">
+                            <li><strong>Target customers:</strong>System integrators (SI) and distributors, such as automation builders and equipment makers</li>
+                            <li><strong>Revenue:</strong>Technology transfer fees (NRE) and per-shipment commissions</li>
+                        </ul>
+                        <div class="card__footer">NRE + shipment commission</div>
+                    </div>
+                </article>
+                <article class="card card--flush reveal">
+                    <div class="card__media"><img src="jpg22.jpg" alt="Illustration of SVG integrated on a chip" loading="lazy"></div>
+                    <div class="card__body">
+                        <h3>Patent Licensing &amp; Royalties</h3>
+                        <p class="muted small">Long-term IP revenue</p>
+                        <ul class="def-list">
+                            <li><strong>Target customers:</strong>Global vendors and infrastructure providers in the AI ecosystem</li>
+                            <li><strong>Revenue:</strong>Patent royalties and patent cross-licensing</li>
+                        </ul>
+                        <div class="card__footer">Royalty + cross-licensing</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
 
-        // Attach global modal function for the onClick handler in the HTML
-        window.openModal = (imgSrc, caption = "Global IP Strategy & Patent Evolution Timeline") => {
-            document.getElementById('modalImage').src = imgSrc;
-            document.getElementById('modalCaption').innerText = caption;
-            document.getElementById('imageModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        };
-        
-        // Escape key to close modal
-        document.addEventListener('keydown', (e) => { 
-            if (e.key === "Escape") {
-                const modal = document.getElementById('imageModal');
-                if(modal && !modal.classList.contains('hidden')) {
-                    modal.classList.add('hidden');
-                    document.body.style.overflow = 'auto';
-                }
-            } 
-        });
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+<div id="site-footer"></div>
+<script src="assets/layout.js"></script>
 </body>
 </html>

@@ -3,275 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Silicon IP Technical Report | EU AI Act Hardware Compliance</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif; background-color: #0f172a; color: #e2e8e0; }
-        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .accent-gradient { background: linear-gradient(135deg, #2563eb, #10b981); }
-        .section-card { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
-        h1, h2, h3, h4 { color: #f8fafc; font-weight: 600; }
-        .data-value { color: #38bdf8; font-weight: 700; font-size: 1.5rem; }
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th, td { border: 1px solid #334155; padding: 0.75rem; text-align: left; font-size: 0.875rem; }
-        th { background-color: #0f172a; color: #94a3b8; font-size: 0.875rem; }
-        tr:nth-child(even) { background-color: #0f172a; }
-    </style>
+    <title>Verification Report | WesmartAI</title>
+    <meta name="description" content="SVG (Silicon Verdict Gate) product prototype verification report: hardware-enforced EU AI Act compliance for physical AI.">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://wesmartai.net/report2.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="antialiased pt-20 flex flex-col min-h-screen">
+<body data-lang="en" data-page="report" data-alt="report2.html">
+<div id="site-header"></div>
 
-    <nav class="fixed w-full top-0 z-50 glass-nav transition-all">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition">
-                <div class="w-8 h-8 accent-gradient rounded flex items-center justify-center shadow-lg shadow-blue-500/20">
-                    <span class="font-bold text-white">W</span>
-                </div>
-                <div>
-                    <div class="font-bold text-lg tracking-tight text-white">WesmartAI</div>
-                    <div class="text-[10px] text-slate-400 uppercase tracking-widest">WesmartAI Co., Ltd.</div>
-                </div>
-            </a>
-            <div class="hidden md:flex text-sm font-medium text-slate-300 gap-8 items-center">
-                <a href="index.html" class="hover:text-white transition">Architecture Overview</a>
-                <a href="ohacss.html" class="hover:text-white transition">Products</a>
-                <span class="text-blue-400 cursor-default border-b-2 border-blue-400 pb-1">Verification Report</span>
-                <a href="tech-dd.html" class="hover:text-white transition">Tech DD</a>
-                <a href="rtl-wrapper.html" class="hover:text-white transition">RTL Specs</a>
-                <a href="founder.html" class="hover:text-white transition">Founder</a>
-                <a href="report2.html" class="px-3 py-1 rounded-full border border-slate-600 hover:bg-slate-800 hover:text-white transition text-xs font-bold tracking-wider">TW</a>
-            </div>
+<main>
+    <section class="page-hero">
+        <div class="container container--narrow">
+            <span class="badge">Executive Summary</span>
+            <h1>Product Prototype Verification Report</h1>
+            <p class="page-hero__sub">Hardware-Enforced EU AI Act Compliance: Built for Physical AI</p>
         </div>
-    </nav>
+    </section>
 
-    <header class="pt-12 mb-8 text-center">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/30 border border-blue-700/50 text-blue-400 text-xs font-bold uppercase tracking-widest mb-6">
-                Executive Summary
+    <section class="section section--flush">
+        <div class="container container--narrow">
+            <div class="card reveal">
+                <h3>Physical Layer Verification Report</h3>
+                <p class="statement">* Verification statement: With rules correctly configured, SVG ran 1,000,000 consecutive executions with zero misjudgments. This architecture offloads regulatory compliance tasks to an independent physical boundary, directly freeing the computational resources of AI models and eliminating physical risks caused by hallucinations.</p>
             </div>
-            <h1 class="text-3xl md:text-5xl font-black text-white mb-6 leading-tight tracking-tight">
-                Product Prototype Verification Report <br/>
-                <span class="text-2xl md:text-3xl text-slate-400 font-medium">Hardware-Enforced EU AI Act Compliance: Built for Physical AI</span>
-            </h1>
-            <p class="text-slate-400 mt-2 mb-8">Physical Layer Verification & Mature Chip Architecture Report</p>
-            
-            <div class="max-w-3xl mx-auto mt-4 text-left">
-                <p class="text-emerald-400/90 text-xs leading-relaxed border-l-2 border-emerald-500 pl-3">
-                    <strong>* Hardware Verification Statement:</strong> This Post-route Static Timing Analysis (STA) was executed on a mature chip platform. It achieves a precise 111-nanosecond hardware match and zero timing violations (TNS=0). This architecture offloads regulatory compliance tasks to an absolute physical boundary, directly liberating the computational resources of AI models and eliminating physical risks caused by hallucinations.
-                </p>
-            </div>
-        </div>
-    </header>
 
-    <main class="max-w-5xl mx-auto px-6 pb-12 flex-grow mt-6">
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">1. Compliance-Driven Overview</h2>
-                <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                    Global high-risk physical automation systems face strict obligations under the EU AI Act. Purely software-based defenses cannot guarantee deterministic physical safety. This project developed a pure hardware Silicon Verdict Gate (SVG), forcing probabilistic AI outputs into legally defensible physical actions bounded by absolute physical limits.
-                </p>
-                <ul class="list-disc list-inside text-sm text-slate-300">
-                    <li><strong>Objective:</strong> Ensure evidence preservation through pure physical layer, zero-trust matching execution.</li>
-                    <li><strong>Application Scenarios:</strong> High-risk Edge AI (Industrial, Automotive, Medical, UAVs).</li>
+            <div class="report-section reveal">
+                <h2>1. Compliance-Driven Overview</h2>
+                <p>Global high-risk physical automation systems face strict obligations under the EU AI Act. Purely software-based defenses cannot guarantee deterministic physical safety. This project developed a pure-hardware SVG (Silicon Verdict Gate), forcing probabilistic AI outputs into legally defensible physical actions bounded by absolute physical limits.</p>
+                <ul class="check-list">
+                    <li><strong class="text-strong">Objective:</strong> Ensure evidence preservation through pure physical-layer, zero-trust matching execution.</li>
+                    <li><strong class="text-strong">Application scenarios:</strong> High-risk Edge AI (industrial, automotive, medical, UAVs).</li>
                 </ul>
-            </section>
+            </div>
 
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">2. SVG System Architecture</h2>
-                <div class="bg-slate-900 p-4 rounded text-sm font-mono text-slate-300 border border-slate-700">
-                    <p class="text-slate-400">AI Inference Chip (NPU/GPU)</p>
-                    <p class="text-slate-500 py-1 pl-4">↓ (Probabilistic Output / Potential Hallucinated Commands)</p>
-                    <p class="text-sky-400 font-bold">Silicon Verdict Gate SVG (Hardware Customs Physical Boundary)</p>
-                    <p class="text-slate-500 py-1 pl-4">├─ Deterministic Verdict → <span class="text-emerald-400">Safety Controller (Safety PLC)</span></p>
-                    <p class="text-slate-500 pl-4">└─ Hardware-grade Evidence → <span class="text-indigo-400">Built-in Hardware SHA256 Hash Chain</span></p>
-                </div>
-            </section>
-        </div>
+            <div class="report-section reveal">
+                <h2>2. SVG System Architecture</h2>
+<div class="diagram">AI Inference Chip (NPU/GPU)
+   ↓ (Probabilistic output / potential hallucinated commands)
+SVG (Silicon Verdict Gate) — independent hardware gate
+   ├─ Deterministic verdict → Safety PLC (safety controller)
+   └─ Hardware-grade evidence → Cryptographic evidence chain (SHA-256)</div>
+            </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">3. EU AI Act Regulatory Mapping</h2>
-                <div class="bg-slate-900 p-4 rounded border border-slate-700 text-slate-300 text-sm leading-relaxed space-y-3">
-                    <p><strong>[+] Article 14 (Human Oversight):</strong><br> <span class="text-slate-400">Pure digital logic circuits enforce interception, translating safety rules into machine-speed hardware circuit breakers.</span></p>
-                    <p><strong>[+] Article 12 (Record Keeping):</strong><br> <span class="text-slate-400">Independent chips completely bypass the operating system. Cryptographic encapsulation ensures the preservation of incident evidence, meeting strict accountability requirements.</span></p>
-                    <p><strong>[+] Article 15 (Cybersecurity and Robustness):</strong><br> <span class="text-slate-400">Completely OS-free, immune to all software and network vulnerabilities, establishing an impenetrable defense line.</span></p>
-                </div>
-            </section>
-
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">4. Hardware Data Flow</h2>
-                <ul class="space-y-3 text-sm text-slate-300">
-                    <li><strong class="text-sky-400">Input (from NPU):</strong> Receives non-deterministic AI commands.</li>
-                    <li><strong class="text-emerald-400">Control Output (to PLC):</strong> Forcibly intercepts out-of-bounds actions at the physical layer. Every command must pass matching to proceed, without OS intervention.</li>
-                    <li><strong class="text-indigo-400">Evidence Output:</strong> Instantly adjudicates and writes to an immutable cryptographic evidence chain.</li>
+            <div class="report-section reveal">
+                <h2>3. EU AI Act Regulatory Mapping</h2>
+                <ul class="check-list">
+                    <li><strong class="text-strong">Article 14 (Human Oversight):</strong> Pure digital logic circuits enforce interception, translating safety rules into machine-speed hardware circuit breakers.</li>
+                    <li><strong class="text-strong">Article 12 (Record-Keeping):</strong> Independent chips completely bypass the operating system. Cryptographic encapsulation ensures the preservation of incident evidence, meeting strict accountability requirements.</li>
+                    <li><strong class="text-strong">Article 15 (Cybersecurity and Robustness):</strong> Completely OS-free, immune to all software and network vulnerabilities, establishing an impenetrable defense line.</li>
                 </ul>
-            </section>
-        </div>
-
-        <section class="section-card border-cyan-900/30">
-            <div class="flex justify-between items-center border-b border-slate-600 mb-4 pb-2">
-                <h2 class="text-xl">5. Product Prototype Physical Layer Verification</h2>
-                <span class="bg-cyan-900/40 border border-cyan-500/50 text-cyan-400 text-xs px-2 py-1 rounded uppercase tracking-wider">Mature Chip Empirical Data</span>
             </div>
-            
-            <div class="mb-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="lg:col-span-2">
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                        To ensure a smooth market introduction as an "external hardware add-on" with minimal friction, the core logic has been physically verified on a mature chip architecture with a massive macro of up to 4096 rules. We unlocked extreme interception speeds while maintaining an absolute deterministic guarantee of zero timing violations (TNS=0).
-                    </p>
-                </div>
-                
-                <div class="bg-cyan-900/20 border border-cyan-700/50 rounded-lg p-4 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
-                    <h4 class="text-cyan-400 text-sm font-bold mb-2"><i class="fas fa-microchip mr-2"></i>Extreme Lightweight & Rule Maximization</h4>
-                    <p class="text-slate-300 text-xs leading-relaxed">
-                        For a massive macro of <strong>4096 rules</strong>, our architecture occupies only about <strong>30% of the logic resources</strong> of an entry-level mature chip. This extreme lightweight architecture drastically reduces the hardware BOM cost, and a single module can monitor approximately 40 robotic arms simultaneously.
-                    </p>
-                </div>
 
-                <div class="bg-emerald-900/20 border border-emerald-700/50 rounded-lg p-4 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
-                    <h4 class="text-emerald-400 text-sm font-bold mb-2"><i class="fas fa-bolt mr-2"></i>Nanosecond-Level Physical Interception</h4>
-                    <p class="text-slate-300 text-xs leading-relaxed">
-                        Empirical data shows that hardware matching is completed in exactly <strong>111 ns</strong>. This is 1.3 million times faster than a human blink, ensuring zero-latency perception and forcefully cutting off anomalous signals before they reach the machine.
-                    </p>
-                </div>
+            <div class="report-section reveal">
+                <h2>4. Hardware Data Flow</h2>
+                <ul class="check-list">
+                    <li><strong class="text-strong">Input (from NPU):</strong> Receives non-deterministic AI commands.</li>
+                    <li><strong class="text-strong">Control output (to PLC):</strong> Forcibly intercepts out-of-bounds actions at the physical layer. Every command must pass matching to proceed, without OS intervention.</li>
+                    <li><strong class="text-strong">Evidence output:</strong> Instantly adjudicates and writes to an immutable cryptographic evidence chain.</li>
+                </ul>
             </div>
-        </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">6. Prototype Verification Metrics</h2>
-                <table class="text-center">
-                    <thead>
-                        <tr>
-                            <th class="text-left w-1/2">Evaluation Metrics</th>
-                            <th class="text-center text-cyan-400 w-1/2">Empirical Result</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">Hardware Matching Time</td>
-                            <td class="text-cyan-400 font-bold">111 ns</td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">Single Rule Adjudication Time</td>
-                            <td class="text-cyan-400 font-bold">82 µs</td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">Supported Rules</td>
-                            <td class="text-cyan-400 font-bold">4096</td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">Total Negative Slack (TNS)</td>
-                            <td class="text-cyan-400 font-bold">0</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p class="text-slate-400 text-[10px] mt-3 italic">* The Silicon IP and physical prototypes are complete, ready for POC validation in factory environments.</p>
-            </section>
-
-            <section class="section-card bg-slate-800/30">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">7. Zero-Error Execution Guarantee</h2>
-                <div class="bg-slate-900 p-5 rounded border border-slate-700">
-                    <div class="flex justify-between items-center w-full mb-3">
-                        <div class="text-slate-400 text-xs uppercase tracking-wider text-left">Timing Violation Tolerance<br><span class="text-emerald-500 font-bold normal-case text-sm">Physical Correctness</span></div>
-                        <div class="text-emerald-400 font-bold text-3xl">T N S = 0</div>
+            <div class="report-section reveal">
+                <h2>5. Product Prototype Physical Layer Verification</h2>
+                <p>To ensure a smooth market introduction as an external hardware add-on with minimal friction, the SVG hardware verdict box prototype was validated in 2026/06.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Physical-Level Blocking</h3>
+                        <p class="muted">Independent of the operating system and the AI model, SVG intercepts command drift and dangerous output at the physical layer.</p>
                     </div>
-                    <div class="border-t border-slate-700/50 pt-3 mt-2 text-left">
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Verification results show zero timing violations (TNS=0). This means that SVG, as a pure digital logic circuit, has a strictly fixed adjudication time. During command processing, physical misjudgments cannot occur, completely eradicating the risk of AI losing control.
-                        </p>
+                    <div class="card">
+                        <h3>Plug-and-Play</h3>
+                        <p class="muted">Standardized add-on hardware with safety rules written directly into it — no need to rewrite the machine's low-level programs or void the manufacturer's warranty.</p>
                     </div>
                 </div>
-            </section>
-        </div>
-
-        <section class="section-card border-emerald-700 bg-slate-800/50">
-            <h2 class="text-xl mb-4 border-b border-emerald-800 pb-2 text-emerald-400">8. Competitive Positioning & Legal Moat</h2>
-            <p class="text-slate-300 text-sm mb-4">Why existing solutions fail the physical deployment and compliance tests of the EU AI Act.</p>
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm min-w-[600px]">
-                    <thead>
-                        <tr>
-                            <th class="bg-slate-900 text-center w-1/4">Solution</th>
-                            <th class="bg-slate-900 text-center w-1/4">Type & Deployment Characteristics</th>
-                            <th class="bg-slate-900 text-center w-1/4">Integration Cost & Drawbacks</th>
-                            <th class="bg-slate-900 text-emerald-400 border-emerald-700/50 text-center w-1/4">WesmartAI SVG</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">Established Software Guardrail Platforms</td>
-                            <td class="text-slate-400 text-center">Software Platform / RTOS</td>
-                            <td class="text-rose-400 text-center">High integration cost, long deployment cycle</td>
-                            <td rowspan="4" class="bg-emerald-900/20 border-emerald-700/50 align-top p-4">
-                                <ul class="space-y-2 text-emerald-300 text-left mx-auto w-fit">
-                                    <li><i class="fas fa-check mr-2"></i><strong>Pure physical layer hardware isolation</strong></li>
-                                    <li><i class="fas fa-check mr-2"></i><strong>External low-modification cost</strong></li>
-                                    <li><i class="fas fa-check mr-2"></i><strong>No lock-in to specific compute brands</strong></li>
-                                    <li><i class="fas fa-check mr-2"></i><strong>Lowers safety compliance adoption barrier</strong></li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">Original GPU Safety Modules</td>
-                            <td class="text-slate-400 text-center">Hardware + Software Ecosystem</td>
-                            <td class="text-yellow-400 text-center">Constrained by single ecosystem lock-in</td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">Generative Safety Filters</td>
-                            <td class="text-slate-400 text-center">Pure Software Platform</td>
-                            <td class="text-rose-400 text-center">Vulnerable to model's own hallucination errors</td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">In-house Firmware Solutions</td>
-                            <td class="text-slate-400 text-center">Custom Integration & Development</td>
-                            <td class="text-yellow-400 text-center">High maintenance and verification costs</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
-            <p class="text-slate-400 text-xs mt-3 italic">* Our patent portfolio covers both the hardware isolation gate and software adjudication gate, capturing the market's only "physical customs with evidence preservation".</p>
-        </section>
 
-    </main>
-    
-    <footer class="bg-[#070b14] border-t border-slate-800 pt-16 pb-8 text-slate-400 mt-auto">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
-                <div>
-                    <h4 class="text-white text-lg font-bold mb-4">WesmartAI</h4>
-                    <p class="text-sm leading-relaxed mb-4">
-                        Making Trust Visible.<br/>
-                        Silicon-level Physical Isolation: The ultimate compliance defense for Physical AI.
-                    </p>
+            <div class="report-section reveal">
+                <h2>6. Prototype Verification Metrics</h2>
+                <div class="table-wrap">
+                    <table class="data">
+                        <thead><tr><th>Evaluation Metric</th><th>Result</th></tr></thead>
+                        <tbody>
+                            <tr><td>Consecutive executions (rules correctly configured)</td><td class="value">1,000,000</td></tr>
+                            <tr><td>Misjudgments</td><td class="value">Zero</td></tr>
+                            <tr><td>Verdict method</td><td class="value">Pure-hardware verdict</td></tr>
+                            <tr><td>Out-of-bounds command blocking</td><td class="value">100% physically enforced blocking</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div>
-                    <h4 class="text-white text-lg font-bold mb-4">Contact Us</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><i class="fas fa-map-marker-alt mr-2 w-4 text-center"></i>1F., No. 68, Guangming St., Jiali Dist., Tainan City</li>
-                        <li><i class="fas fa-phone mr-2 w-4 text-center"></i>+886-912-310570</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white text-lg font-bold mb-4">Navigation</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="index.html" class="hover:text-white transition text-left block">Home</a></li>
-                        <li><a href="ohacss.html" class="hover:text-blue-400 transition text-left block">Products</a></li>
-                        <li><a href="tech-dd.html" class="hover:text-blue-400 transition text-left block">Tech DD</a></li>
-                        <li><a href="rtl-wrapper.html" class="hover:text-blue-400 transition text-left block">RTL Specs</a></li>
-                        <li><a href="founder.html" class="hover:text-blue-400 transition text-left block">Founder</a></li>
-                        <li class="pt-2"><a href="report2.html" class="text-blue-400 hover:text-blue-300 font-bold transition text-left block flex items-center gap-2"><i class="fas fa-globe"></i> 繁體中文 (TW)</a></li>
-                    </ul>
-                </div>
+                <p class="footnote">* The Silicon IP and physical prototypes are complete, ready for POC validation in factory environments.</p>
             </div>
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
-                <p>&copy; 2026 WesmartAI Co., Ltd. All rights reserved.</p>
-                <p class="mt-2 md:mt-0">Tax ID: 42917004</p>
+
+            <div class="report-section reveal">
+                <h2>7. Zero Misjudgments</h2>
+                <div class="card big-figure">
+                    <div class="stat__label">1,000,000 consecutive executions</div>
+                    <div class="big-figure__value gradient-text">0 misjudgments</div>
+                </div>
+                <p>With rules correctly configured, SVG ran 1,000,000 consecutive executions with zero misjudgments. As a pure digital logic circuit, SVG makes every verdict in hardware, independent of the operating system and the AI model, so non-compliant AI commands are physically blocked before they reach the machine.</p>
+            </div>
+
+            <div class="report-section reveal">
+                <h2>8. Competitive Positioning &amp; Patent Moat</h2>
+                <p class="muted">Why existing solutions fail the physical deployment and compliance tests of the EU AI Act.</p>
+                <div class="table-wrap">
+                    <table class="data">
+                        <thead><tr><th>Solution</th><th>Type &amp; Deployment Characteristics</th><th>Integration Cost &amp; Drawbacks</th></tr></thead>
+                        <tbody>
+                            <tr class="is-highlight"><td><strong class="text-strong">WesmartAI SVG</strong></td><td>Pure physical-layer hardware isolation<br>External add-on, low modification cost</td><td>Platform-neutral: no lock-in to specific compute brands<br>Lowers the safety compliance adoption barrier</td></tr>
+                            <tr><td>Established software guardrail platforms</td><td>Software platform / RTOS</td><td>High integration cost, long deployment cycle</td></tr>
+                            <tr><td>Original GPU safety modules</td><td>Hardware + software ecosystem</td><td>Constrained by single-ecosystem lock-in</td></tr>
+                            <tr><td>Generative safety filters</td><td>Pure software platform</td><td>Vulnerable to the model's own hallucination errors</td></tr>
+                            <tr><td>In-house firmware solutions</td><td>Custom integration &amp; development</td><td>High maintenance and verification costs</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="footnote">* Our four core invention patents — AI Agent Collaborative Evidence Chain, AI Flight Recorder, AI Hardware-Isolated Verdict Architecture, and AI Out-of-Band Safety Governance Architecture — cover independent hardware verdicts together with evidence preservation.</p>
             </div>
         </div>
-    </footer>
+    </section>
+</main>
 
+<div id="site-footer"></div>
+<script src="assets/layout.js"></script>
 </body>
 </html>

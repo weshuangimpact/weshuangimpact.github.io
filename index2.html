@@ -1,452 +1,214 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>可信智慧整合 | Trusted Intelligence Integration</title>
-    
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-
-    <style>
-        /* Global Styles */
-        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; overflow-x: hidden; transition: background-color 0.5s ease; }
-        /* Animations */
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
-        .parallax-bg { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
-        /* Glass Effects */
-        .glass-card { background: rgba(30, 41, 59, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(12px); }
-        /* Text Gradients */
-        .tech-gradient-text { background: linear-gradient(to right, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .accent-gradient { background: linear-gradient(135deg, #2563eb, #10b981); }
-        /* Page Transition */
-        .page-enter { animation: fadeIn 0.6s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        /* Image Preview Styles */
-        .preview-container {
-            cursor: zoom-in;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .preview-container:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.2);
-        }
-        #imageModal {
-            backdrop-filter: blur(8px);
-            transition: all 0.3s ease;
-        }
-    </style>
+    <title>WesmartAI｜可信智慧整合有限公司｜SVG 矽裁決閘</title>
+    <meta name="description" content="WesmartAI 打造 SVG（矽裁決閘）：作為 AI 治理的獨立硬體閘門，讓每一道指令，都必須經過獨立硬體裁決。">
+    <link rel="alternate" hreflang="en" href="https://wesmartai.net/index.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="antialiased selection:bg-blue-500/30">
-    <div id="root"></div>
+<body data-lang="zh" data-page="home" data-alt="index.html">
+<div id="site-header"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
-
-        const Icon = ({ path, size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
-                {path}
-            </svg>
-        );
-
-        const Icons = {
-            ShieldCheck: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z m-3 10 2 2 4-4" />,
-            ArrowRight: <g><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></g>,
-            Cpu: <g><rect x="4" y="4" width="16" height="16" rx="2" ry="2" /><rect x="9" y="9" width="6" height="6" /><line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" /><line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" /><line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="14" x2="23" y2="14" /><line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="14" x2="4" y2="14" /></g>,
-            Lock: <g><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></g>,
-            Zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
-            Server: <g><rect x="2" y="2" width="20" height="8" rx="2" ry="2" /><rect x="2" y="14" width="20" height="8" rx="2" ry="2" /><line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" /></g>,
-            Car: <g><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9L2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></g>,
-            Target: <g><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g>,
-            Activity: <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />,
-            BookOpen: <g><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></g>,
-            Layers: <g><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></g>
-        };
-
-        const WIcon = ({ name, className, size }) => <Icon path={Icons[name]} className={className} size={size} />;
-
-        const Footer = () => (
-            <footer className="bg-[#070b14] border-t border-slate-800 pt-16 pb-8 text-slate-400">
-                <div className="max-w-7xl mx-auto px-6">
-                    <div className="grid md:grid-cols-3 gap-8 mb-12">
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">可信智慧整合</h4>
-                            <p className="text-sm leading-relaxed mb-4">
-                                讓信任清晰可見。<br/>
-                                矽級別的物理隔離：實體 AI 的終極合規防禦。
-                            </p>
-                        </div>
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">聯絡我們</h4>
-                            <ul className="space-y-2 text-sm">
-                                <li><i className="fas fa-map-marker-alt mr-2 w-4 text-center"></i>台南市佳里區光明街68號1樓</li>
-                                <li><i className="fas fa-phone mr-2 w-4 text-center"></i>+886-912-310570</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">網站導覽</h4>
-                            <ul className="space-y-2 text-sm">
-                                <li><a href="index2.html" className="hover:text-blue-400 transition text-left block">首頁</a></li>
-                                <li><a href="ohacss2.html" className="hover:text-blue-400 transition text-left block">GaaS 平台</a></li>
-                                <li><a href="report2.html" className="hover:text-blue-400 transition text-left block">產品原型驗證報告</a></li>
-                                <li><a href="tech-dd2.html" className="hover:text-blue-400 transition text-left block">技術盡職調查 (Tech DD)</a></li>
-                                <li><a href="rtl-wrapper2.html" className="hover:text-blue-400 transition text-left block">RTL 架構規格</a></li>
-                                <li><a href="founder2.html" className="hover:text-blue-400 transition text-left block">創辦人</a></li>
-                                <li className="pt-2"><a href="index.html" className="text-blue-400 hover:text-blue-300 font-bold transition text-left block flex items-center gap-2"><i className="fas fa-globe"></i> English (EN)</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
-                        <p>&copy; 2026 可信智慧整合有限公司 (WesmartAI Co., Ltd.). All rights reserved.</p>
-                        <p className="mt-2 md:mt-0">統一編號: 42917004</p>
-                    </div>
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container split">
+            <div class="reveal">
+                <div class="hero__badges">
+                    <span class="badge badge--green">純硬體裁決</span>
+                    <span class="badge">100% 物理強制阻斷</span>
+                    <span class="badge">百萬次壓力測試零誤判</span>
                 </div>
-            </footer>
-        );
-
-        const CorporatePage = () => {
-            useEffect(() => {
-                document.body.style.backgroundColor = "#0b1120";
-                AOS.init({ once: true, offset: 50, duration: 800, easing: 'ease-out-cubic' });
-            }, []);
-
-            return (
-                <div className="text-slate-200 page-enter">
-                    {/* Navbar */}
-                    <nav className="fixed w-full top-0 z-50 glass-nav border-b border-white/5 transition-all">
-                        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                            <a href="index2.html" className="flex items-center gap-3 cursor-pointer">
-                                <div className="w-8 h-8 accent-gradient rounded flex items-center justify-center shadow-lg shadow-blue-500/20">
-                                    <span className="font-bold text-white">W</span>
-                                </div>
-                                <div>
-                                    <div className="font-bold text-lg tracking-tight text-white">可信智慧整合</div>
-                                    <div className="text-[10px] text-slate-400 uppercase tracking-widest">WesmartAI Co., Ltd.</div>
-                                </div>
-                            </a>
-                            <div className="hidden md:flex text-sm font-medium text-slate-300 gap-8 items-center">
-                                <span className="text-blue-400 cursor-pointer">架構總覽</span>
-                                <a href="ohacss2.html" className="hover:text-white transition">GaaS 平台</a>
-                                <a href="report2.html" className="hover:text-white transition">驗證報告</a>
-                                <a href="tech-dd2.html" className="hover:text-white transition">Tech DD</a>
-                                <a href="rtl-wrapper2.html" className="hover:text-white transition">RTL 規格</a>
-                                <a href="founder2.html" className="hover:text-white transition">創辦人</a>
-                                <a href="index.html" className="px-3 py-1 rounded-full border border-slate-600 hover:bg-slate-800 hover:text-white transition text-xs font-bold tracking-wider">EN</a>
-                            </div>
-                        </div>
-                    </nav>
-
-                    {/* Hero Section */}
-                    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden parallax-bg" style={{backgroundImage: "url('https://images.unsplash.com/photo-1518985289551-03db364ea22c?auto=format&fit=crop&w=1920&q=80')"}}>
-                        <div className="absolute inset-0 bg-[#0b1120]/85 backdrop-blur-[2px]"></div>
-                        
-                        <div className="relative z-10 max-w-7xl mx-auto px-6">
-                            <div className="absolute top-0 right-0 -z-10 opacity-20 pointer-events-none">
-                                <div className="w-[600px] h-[600px] bg-blue-600/30 blur-[120px] rounded-full"></div>
-                            </div>
-                            
-                            <div className="grid lg:grid-cols-2 gap-12 items-center">
-                                <div data-aos="fade-right">
-                                    <div className="flex flex-wrap gap-2 mb-6">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/60 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                                            <WIcon name="Cpu" size={14} />
-                                            <span>產品原型驗證完成</span>
-                                        </div>
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/60 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                                            <WIcon name="Zap" size={14} />
-                                            <span>零 OS 抖動</span>
-                                        </div>
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-900/60 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                                            <WIcon name="ShieldCheck" size={14} />
-                                            <span>符合歐盟 AI 法案</span>
-                                        </div>
-                                    </div>
-                                    
-                                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.2] mb-6 drop-shadow-lg">
-                                        為實體 AI 設備打造的 <br/>
-                                        <span className="tech-gradient-text drop-shadow-md">硬體強制治理架構。</span>
-                                    </h1>
-                                    <p className="text-lg md:text-xl text-slate-300 leading-relaxed mb-8 drop-shadow">
-                                        專為高風險實體 AI 設計的物理海關：SVG(Silicon Verdict Gate 矽裁決閘)。我們在底層架構上消除 AI 的致命斷層，將機率性的幻覺強制收斂為安規要求的絕對決定性指令。
-                                    </p>
-                                    <div className="flex flex-col sm:flex-row gap-4">
-                                        <a href="#prototype-data" className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 border border-blue-500/50">
-                                            探索實測數據 <WIcon name="ArrowRight" size={18} />
-                                        </a>
-                                        <a href="founder2.html" className="px-6 py-3.5 glass-card hover:bg-slate-800 text-slate-200 font-medium rounded-lg transition text-center shadow-lg">
-                                            關於創辦人
-                                        </a>
-                                    </div>
-                                </div>
-                                <div className="relative" data-aos="fade-left">
-                                    <video autoPlay loop muted playsInline controls className="w-full h-auto rounded-2xl border border-slate-600/50 shadow-2xl bg-slate-800/80 backdrop-blur-sm">
-                                        <source src="./ceo.mp4" type="video/mp4" />
-                                        您的瀏覽器不支援影片播放。
-                                    </video>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Design Philosophy / EU AI Act Section */}
-                    <section className="py-24 bg-[#0a0f1c] relative border-t border-white/5">
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="text-center mb-16" data-aos="fade-up">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-900/30 border border-rose-700/50 text-rose-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                    即將到來的全球標準
-                                </div>
-                                <h2 className="text-4xl md:text-5xl font-black text-white mb-6">歐盟《AI 法案》合規的終極硬體解決方案</h2>
-                                <p className="text-slate-300 max-w-4xl mx-auto leading-relaxed text-xl md:text-2xl font-medium">
-                                    純軟體防線已觸碰物理與法規極限。SVG 是目前市場上唯一能同時達成『國際法規合規』與『實體AI安全落地』的終極硬體防線。
-                                </p>
-                            </div>
-
-                            <div className="grid md:grid-cols-3 gap-8">
-                                {/* Article 14 */}
-                                <div className="glass-card p-8 rounded-2xl border border-blue-500/20 hover:border-blue-500/50 transition-all group" data-aos="fade-up" data-aos-delay="100">
-                                    <div className="w-14 h-14 rounded-lg bg-blue-900/30 flex items-center justify-center text-blue-400 mb-6 border border-blue-700/50 group-hover:scale-110 transition-transform">
-                                        <WIcon name="Target" size={28} />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-white mb-4">第 14 條：<br/>人類監督</h3>
-                                    <p className="text-slate-300 text-base leading-relaxed">
-                                        SVG 作為 NPU 與 Safety PLC 之間的獨立物理層，異常指令抵達執行端前即遭硬體阻斷，即刻切斷 AI 輸出並觸發失效安全 (Fail-Safe) 機制。
-                                    </p>
-                                </div>
-                                
-                                {/* Article 12 */}
-                                <div className="glass-card p-8 rounded-2xl border border-emerald-500/20 hover:border-emerald-500/50 transition-all group" data-aos="fade-up" data-aos-delay="200">
-                                    <div className="w-14 h-14 rounded-lg bg-emerald-900/30 flex items-center justify-center text-emerald-400 mb-6 border border-emerald-700/50 group-hover:scale-110 transition-transform">
-                                        <WIcon name="Server" size={28} />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-white mb-4">第 12 條：<br/>紀錄保存</h3>
-                                    <p className="text-slate-300 text-base leading-relaxed">
-                                        硬體強制寫入每筆裁決紀錄，不經 OS，無法被竄改或隨系統崩潰遺失。所有裁決紀錄同步生成 Hash 256 密碼證據鏈，提供不可竄改的客觀稽核證據。
-                                    </p>
-                                </div>
-
-                                {/* Article 15 */}
-                                <div className="glass-card p-8 rounded-2xl border border-purple-500/20 hover:border-purple-500/50 transition-all group" data-aos="fade-up" data-aos-delay="300">
-                                    <div className="w-14 h-14 rounded-lg bg-purple-900/30 flex items-center justify-center text-purple-400 mb-6 border border-purple-700/50 group-hover:scale-110 transition-transform">
-                                        <WIcon name="ShieldCheck" size={28} />
-                                    </div>
-                                    <h3 className="text-2xl font-bold text-white mb-4">第 15 條：<br/>網路安全與強健性</h3>
-                                    <p className="text-slate-300 text-base leading-relaxed">
-                                        完全無 OS，攻擊面趨近於零，消除核心漏洞與軟體注入風險。決定性裁決原生抵抗 AI 幻覺與非確定性輸出帶來的結構性風險。
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Global IP Strategy / Patent Timeline */}
-                    <section className="py-24 bg-[#070b14] relative border-t border-white/5">
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="text-center mb-16" data-aos="fade-up">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-900/30 border border-blue-700/50 text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                    全球智財戰略
-                                </div>
-                                <h2 className="text-3xl md:text-4xl font-black text-white mb-4">專利演進與法理護城河</h2>
-                                <p className="text-slate-400 max-w-3xl mx-auto leading-relaxed text-lg">
-                                    4 項核心發明專利，建立完整的 AI 治理結構性防護邊界。目前已取得台灣智慧財產局(TIPO)核准之發明專利 (No. I923536)，並進入 USPTO 加速審查程序。
-                                </p>
-                            </div>
-
-                            <div className="grid lg:grid-cols-2 gap-12 items-center">
-                                <div data-aos="fade-right">
-                                    <div className="preview-container relative group rounded-2xl overflow-hidden cursor-pointer" onClick={() => window.openModal('patent.jpg')}>
-                                        <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                                        <div className="relative bg-slate-900 rounded-2xl overflow-hidden border border-slate-700">
-                                            <img 
-                                                src="patent.jpg" 
-                                                alt="Patent Evolution Timeline" 
-                                                className="w-full h-auto shadow-2xl object-cover bg-slate-800/50" 
-                                                onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='20' fill='%2364748b'%3E[patent.jpg] Patent Timeline Image%3C/text%3E%3C/svg%3E" }} 
-                                            />
-                                            <div className="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                                <div className="bg-slate-900/90 px-4 py-2 rounded-full border border-blue-400/50 text-blue-400 text-sm font-bold flex items-center shadow-lg">
-                                                    <i className="fas fa-search-plus mr-2"></i> 點擊放大時間軸
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <div className="space-y-6" data-aos="fade-left">
-                                    <div className="glass-card p-6 rounded-xl border border-emerald-500/30 relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-3 py-1 rounded-bl-lg">已核准 (TIPO 2026)</div>
-                                        <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><WIcon name="BookOpen" size={18} className="text-emerald-400" /> P1 / P2：事前錨定與全程鏈接</h3>
-                                        <p className="text-sm text-slate-300 leading-relaxed">定義了『AI證據的起點』與『AI證據的完整性』，確保推論輸入、行為與輸出全程以不可變方式鏈結。</p>
-                                    </div>
-                                    
-                                    <div className="glass-card p-6 rounded-xl border border-slate-700">
-                                        <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2"><WIcon name="Cpu" size={18} className="text-slate-400" /> P3：軟體裁決</h3>
-                                        <p className="text-slate-400 text-sm leading-relaxed">定義了『AI輸出的軟體閘門』，涵蓋所有採取獨立信任邊界、決定性規則裁決之安全中介系統。</p>
-                                    </div>
-                                    
-                                    <div className="glass-card p-6 rounded-xl border border-blue-500/40 shadow-[0_0_20px_rgba(59,130,246,0.15)] relative">
-                                        <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(59,130,246,0.8)]"><i className="fas fa-bolt text-white text-xs"></i></div>
-                                        <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2 pl-4"><WIcon name="Lock" size={18} className="text-blue-400" /> P4：硬體隔離</h3>
-                                        <p className="text-sm text-slate-300 leading-relaxed pl-4">定義了『AI輸出的硬體閘門』，凡在晶片層以硬體方式阻斷及規則化裁決 AI 輸出的單向 SoC 設計皆入專利範圍。</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* NEW SECTION: Prototype Verified Data */}
-                    <section id="prototype-data" className="py-24 relative overflow-hidden bg-[#080d1a] border-t border-blue-900/30">
-                        <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-b from-blue-900/10 to-transparent pointer-events-none"></div>
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-up">
-                                <div>
-                                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-900/30 border border-blue-700/50 text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                        工程實證數據
-                                    </div>
-                                    <h2 className="text-3xl md:text-4xl font-black text-white mb-3">產品原型驗證數據</h2>
-                                    <p className="text-slate-400 max-w-2xl">核心邏輯已成功跨越開發深水區，於產品原型平台上通過實體硬核數據驗證，徹底消除核心技術實現風險。</p>
-                                </div>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {/* Latency */}
-                                <div className="glass-card p-6 rounded-xl border border-blue-500/30 hover:border-blue-400 transition-all text-center group bg-gradient-to-b from-slate-800/60 to-slate-900/80 shadow-[0_0_20px_rgba(59,130,246,0.1)]" data-aos="fade-up" data-aos-delay="100">
-                                    <div className="text-4xl font-black text-blue-400 mb-3 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                                        111 <span className="text-xl">ns</span>
-                                    </div>
-                                    <div className="text-sm font-bold text-white mb-2 uppercase tracking-wide">極速物理攔截</div>
-                                    <p className="text-xs text-blue-100/60">比眨眼快 130 萬倍，在異常指令觸達機台前即刻強制切斷。</p>
-                                </div>
-
-                                {/* 4096 Rules */}
-                                <div className="glass-card p-6 rounded-xl border border-blue-500/30 hover:border-blue-400 transition-all text-center group bg-gradient-to-b from-slate-800/60 to-slate-900/80 shadow-[0_0_20px_rgba(59,130,246,0.1)]" data-aos="fade-up" data-aos-delay="200">
-                                    <div className="text-4xl font-black text-blue-400 mb-3 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                                        4096
-                                    </div>
-                                    <div className="text-sm font-bold text-white mb-2 uppercase tracking-wide">規則巨集</div>
-                                    <p className="text-xs text-blue-100/60">支援高達 4096 條安全規則，佔用入門級晶片極低邏輯資源。</p>
-                                </div>
-
-                                {/* Timing Violation */}
-                                <div className="glass-card p-6 rounded-xl border border-blue-500/30 hover:border-blue-400 transition-all text-center group bg-gradient-to-b from-slate-800/60 to-slate-900/80 shadow-[0_0_20px_rgba(59,130,246,0.1)]" data-aos="fade-up" data-aos-delay="300">
-                                    <div className="text-4xl font-black text-blue-400 mb-3 group-hover:scale-110 transition-transform drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
-                                        TNS=0
-                                    </div>
-                                    <div className="text-sm font-bold text-white mb-2 uppercase tracking-wide">零時序違例</div>
-                                    <p className="text-xs text-blue-100/60">實體電路驗證零時序違例，確保硬體裁決絕對正確、無失誤空間。</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* NEW SECTION: Deployment Roadmap & Business Models */}
-                    <section id="deployment-roadmap" className="py-24 bg-[#0a101d] border-t border-white/5 relative overflow-hidden">
-                        <div className="max-w-7xl mx-auto px-6 relative z-10">
-                            <div className="text-center mb-16" data-aos="fade-up">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-900/30 border border-purple-700/50 text-purple-400 text-xs font-bold uppercase tracking-widest mb-4">
-                                    商業化與發展路線
-                                </div>
-                                <h2 className="text-3xl md:text-4xl font-black text-white mb-4">商業落地與實體化佈局</h2>
-                                <p className="text-slate-400 max-w-2xl mx-auto">從填補合規缺口的即時硬體銷售，到建立合規指令數據庫，最終透過 IP 授權壟斷 AI 底層標準。</p>
-                            </div>
-                            
-                            <div className="grid lg:grid-cols-3 gap-8">
-                                {/* Centralized SVG */}
-                                <div className="glass-card rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all flex flex-col group" data-aos="fade-up" data-aos-delay="100">
-                                    <div className="h-48 overflow-hidden relative cursor-pointer" onClick={() => window.openModal('jpg20.jpg', '中控型 SVG 部署架構')}>
-                                        <div className="absolute inset-0 bg-purple-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                                        <img src="jpg20.jpg" alt="Centralized SVG" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='16' fill='%2364748b'%3E[jpg20.jpg] Centralized SVG%3C/text%3E%3C/svg%3E" }} />
-                                    </div>
-                                    <div className="p-8 flex-1 flex flex-col">
-                                        <h3 className="text-xl font-bold text-white mb-3">中控型 SVG (Centralized)</h3>
-                                        <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                                            專為智慧工廠的「大腦層」設計。部署於中控室或網路骨幹，作為整條生產線終極的「總司令級」安全合規核心。
-                                        </p>
-                                        <div className="text-xs font-bold text-purple-400 uppercase tracking-widest border-t border-slate-700 pt-4">單機定價 NT$ 100,000 (含系統導入規劃)</div>
-                                    </div>
-                                </div>
-                                
-                                {/* Edge SVG */}
-                                <div className="glass-card rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all flex flex-col group" data-aos="fade-up" data-aos-delay="200">
-                                    <div className="h-48 overflow-hidden relative cursor-pointer" onClick={() => window.openModal('jpg21.jpg', '邊緣型 SVG 部署架構')}>
-                                        <div className="absolute inset-0 bg-purple-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                                        <img src="jpg21.jpg" alt="Edge SVG" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='16' fill='%2364748b'%3E[jpg21.jpg] Edge SVG%3C/text%3E%3C/svg%3E" }} />
-                                    </div>
-                                    <div className="p-8 flex-1 flex flex-col">
-                                        <h3 className="text-xl font-bold text-white mb-3">邊緣型 SVG (Edge)</h3>
-                                        <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                                            專為終端設備量身打造的微型外接硬體。可外掛至各種移動載具與自動化設備，如 AGV/AMR、無人機、自駕車與精密機械手臂。
-                                        </p>
-                                        <div className="text-xs font-bold text-purple-400 uppercase tracking-widest border-t border-slate-700 pt-4">技術/軟硬體/智財自有：高毛利產品</div>
-                                    </div>
-                                </div>
-                                
-                                {/* SoC IP */}
-                                <div className="glass-card rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-500/50 transition-all flex flex-col group" data-aos="fade-up" data-aos-delay="300">
-                                    <div className="h-48 overflow-hidden relative cursor-pointer" onClick={() => window.openModal('jpg22.jpg', '矽智財 SoC 整合架構')}>
-                                        <div className="absolute inset-0 bg-purple-900/20 group-hover:bg-transparent transition-colors z-10"></div>
-                                        <img src="jpg22.jpg" alt="Silicon IP" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.onerror = null; e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231e293b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='16' fill='%2364748b'%3E[jpg22.jpg] Silicon IP%3C/text%3E%3C/svg%3E" }} />
-                                    </div>
-                                    <div className="p-8 flex-1 flex flex-col">
-                                        <h3 className="text-xl font-bold text-white mb-3">矽智財 (SoC IP 授權)</h3>
-                                        <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">
-                                            終極願景。將 SVG 邏輯從外掛裝置推向全球標配，直接整合至半導體巨頭晶片底層，讓每一顆 AI 晶片出廠即合規。
-                                        </p>
-                                        <div className="text-xs font-bold text-purple-400 uppercase tracking-widest border-t border-slate-700 pt-4">IP 授權與量產權利金</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                <h1>為實體 AI 設備打造的<br><span class="gradient-text">硬體強制治理架構。</span></h1>
+                <p class="lead">專為高風險實體 AI 設計的獨立硬體閘門：SVG（矽裁決閘，Silicon Verdict Gate）。我們在底層架構上消除 AI 的致命斷層，將機率性的幻覺強制收斂為安規要求的確定性指令。</p>
+                <div class="btn-row">
+                    <a class="btn btn--primary" href="#validation">查看驗證成果
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                    <a class="btn btn--ghost" href="founder2.html">關於執行長</a>
                 </div>
-            );
-        };
+            </div>
+            <div class="hero__media reveal">
+                <video autoplay loop muted playsinline controls preload="metadata">
+                    <source src="ceo.mp4" type="video/mp4">
+                    您的瀏覽器不支援影片播放。
+                </video>
+            </div>
+        </div>
+    </section>
 
-        const App = () => {
-            return (
-                <>
-                    <CorporatePage />
-                    <Footer />
-                    {/* Image Modal */}
-                    <div id="imageModal" className="fixed inset-0 z-[100] hidden bg-black/95 flex-col justify-center items-center p-4" style={{backdropFilter: 'blur(8px)', transition: 'all 0.3s ease'}}>
-                        <span className="absolute top-6 right-8 text-white text-4xl cursor-pointer hover:text-red-500 transition" onClick={() => {
-                            document.getElementById('imageModal').classList.add('hidden');
-                            document.body.style.overflow = 'auto';
-                        }}>&times;</span>
-                        <img id="modalImage" className="max-w-full max-h-[85vh] object-contain rounded-lg border-2 border-slate-700 shadow-2xl" src="" />
-                        <p id="modalCaption" className="mt-6 text-slate-300 text-lg font-bold"></p>
+    <!-- 產品介紹／歐盟 AI 法案 -->
+    <section class="section section--alt" id="solution">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">即將到來的全球標準</span>
+                <h2>歐盟《AI 法案》合規的硬體解決方案</h2>
+                <p class="lead">純軟體防線已觸碰物理與法規極限。SVG 是一道獨立硬體閘門，協助同時達成「國際法規合規」與「實體 AI 安全落地」。</p>
+            </div>
+            <div class="grid-3">
+                <article class="card reveal">
+                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                    <h3>第 14 條：人類監督</h3>
+                    <p class="muted">SVG 作為 NPU 與 Safety PLC 之間的獨立物理層，異常指令抵達執行端前即遭硬體阻斷，即刻切斷 AI 輸出並觸發失效安全（Fail-Safe）機制。</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon-box icon-box--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+                    <h3>第 12 條：紀錄保存</h3>
+                    <p class="muted">硬體強制寫入每筆裁決紀錄，不經 OS，無法被竄改或隨系統崩潰遺失。所有裁決紀錄同步生成密碼學證據鏈，提供不可竄改的客觀稽核證據。</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                    <h3>第 15 條：網路安全與強健性</h3>
+                    <p class="muted">完全無 OS，攻擊面趨近於零，消除核心漏洞與軟體注入風險。確定性裁決原生抵抗 AI 幻覺與非確定性輸出帶來的結構性風險。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 專利 -->
+    <section class="section section--deep" id="patents">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">專利</span>
+                <h2>四項核心發明專利</h2>
+                <p class="lead">四項核心發明專利已獲准，共同構成 WesmartAI 安全治理平台。</p>
+            </div>
+            <div class="grid-4">
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">專利號 I923536</div>
+                    <h3>AI Agent 協作證據鏈</h3>
+                    <ul class="check-list small">
+                        <li>即時生成密碼學證據</li>
+                        <li>多 Agent 決策證據鏈</li>
+                        <li>AI Agent 治理報告</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
+                </article>
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">專利號 I934835</div>
+                    <h3>AI 飛行紀錄儀</h3>
+                    <ul class="check-list small">
+                        <li>即時記錄完整指令</li>
+                        <li>記錄可重建、密碼學加密</li>
+                        <li>責任與決策可追溯</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
+                </article>
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">專利號 I941542</div>
+                    <h3>AI 硬體隔離裁決架構</h3>
+                    <ul class="check-list small">
+                        <li>物理隔離安全硬體</li>
+                        <li>確定性硬體裁決</li>
+                        <li>硬體不可回溯證據保全</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
+                </article>
+                <article class="card patent-card reveal">
+                    <div class="patent-card__no">申請號 115100227（已核准，待領證）</div>
+                    <h3>AI 帶外安全治理架構</h3>
+                    <ul class="check-list small">
+                        <li>獨立信任邊界與帶外隔離部署</li>
+                        <li>決定性治理裁決與輸出控制</li>
+                        <li>可重放封存與第三方獨立驗證</li>
+                    </ul>
+                    <div class="patent-card__status"><span class="tag tag--green">已核准</span><span class="tag">美國專利加速申請中</span></div>
+                </article>
+            </div>
+            <div class="flow-strip reveal">
+                <span class="flow-strip__node">AI 指令／輸入</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__core">SVG</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__node">授權 Agent 執行</span>
+                <p class="flow-strip__note">僅放行經 SVG 裁決與許可之指令。人機協同（HITL）治理：人類定義安全規則與 AI Agent 合規政策，可即時中止、介入。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 驗證 -->
+    <section class="section" id="validation">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--green">驗證</span>
+                <h2>SVG 百萬次壓力測試，零誤判</h2>
+                <p class="lead">規則正確設定，連續執行 100 萬次，零誤判。</p>
+            </div>
+            <div class="grid-3">
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">1,000,000</div>
+                    <div class="stat__label">連續執行次數</div>
+                    <p class="muted small">規則正確設定，連續執行 100 萬次，零誤判。</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">純硬體</div>
+                    <div class="stat__label">純硬體裁決</div>
+                    <p class="muted small">獨立於作業系統與 AI 模型之外，於實體底層攔截指令漂移與危險輸出。</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">100%</div>
+                    <div class="stat__label">物理強制阻斷</div>
+                    <p class="muted small">僅放行經 SVG 裁決與許可之指令。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商業模式 -->
+    <section class="section section--alt" id="business">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">商業模式</span>
+                <h2>商業模式</h2>
+                <p class="lead">賣斷＋授權：兩條路徑同步推進。</p>
+            </div>
+            <div class="grid-3">
+                <article class="card card--flush reveal">
+                    <div class="card__media"><img src="jpg21.jpg" alt="SVG 硬體外掛於自主移動載具" loading="lazy"></div>
+                    <div class="card__body">
+                        <h3>硬體解決方案</h3>
+                        <p class="muted small">獲取現金流</p>
+                        <ul class="def-list">
+                            <li><strong>目標客群：</strong>終端客戶（End User），如：機器人廠、FinTech、金融集團</li>
+                            <li><strong>獲利來源：</strong>硬體設備買斷、企業私有部署授權、合規顧問與導入費</li>
+                        </ul>
+                        <div class="card__footer">每台 NT$10 萬＋服務時數</div>
                     </div>
-                </>
-            );
-        };
+                </article>
+                <article class="card card--flush reveal">
+                    <div class="card__media card__media--pattern" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+                    <div class="card__body">
+                        <h3>技術轉移與通路</h3>
+                        <p class="muted small">規模化</p>
+                        <ul class="def-list">
+                            <li><strong>目標客群：</strong>系統整合商（SI）／代理商，如：自動化建置商、設備商</li>
+                            <li><strong>獲利來源：</strong>技術轉移費（NRE）、產品出貨抽成</li>
+                        </ul>
+                        <div class="card__footer">技轉費（NRE）＋出貨抽成</div>
+                    </div>
+                </article>
+                <article class="card card--flush reveal">
+                    <div class="card__media"><img src="jpg22.jpg" alt="SVG 整合於晶片的示意圖" loading="lazy"></div>
+                    <div class="card__body">
+                        <h3>專利授權與權利金</h3>
+                        <p class="muted small">長期 IP 收益</p>
+                        <ul class="def-list">
+                            <li><strong>目標客群：</strong>國際大廠／基礎設施商（AI 生態系）</li>
+                            <li><strong>獲利來源：</strong>專利授權金（Royalty）、專利交叉授權（Cross-licensing）</li>
+                        </ul>
+                        <div class="card__footer">權利金＋交叉授權</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
 
-        // Attach global modal function for the onClick handler in the HTML
-        window.openModal = (imgSrc, caption = "全球智財戰略與專利演進時間軸") => {
-            document.getElementById('modalImage').src = imgSrc;
-            document.getElementById('modalCaption').innerText = caption;
-            document.getElementById('imageModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        };
-        
-        // Escape key to close modal
-        document.addEventListener('keydown', (e) => { 
-            if (e.key === "Escape") {
-                const modal = document.getElementById('imageModal');
-                if(modal && !modal.classList.contains('hidden')) {
-                    modal.classList.add('hidden');
-                    document.body.style.overflow = 'auto';
-                }
-            } 
-        });
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+<div id="site-footer"></div>
+<script src="assets/layout.js"></script>
 </body>
 </html>

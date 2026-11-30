@@ -1,248 +1,72 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SVG GaaS 治理即服務平台 | 可信智慧整合</title>
-    
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-
-    <style>
-        /* Global Styles */
-        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; overflow-x: hidden; transition: background-color 0.5s ease; background-color: #0b1120; color: #e2e8f0; }
-        /* Animations */
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
-        .floating-element { animation: float 6s ease-in-out infinite; }
-        .parallax-bg { background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
-        /* Glass Effects & Gradients (Unified) */
-        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .glass-card { background: rgba(30, 41, 59, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 1rem; }
-        .accent-gradient { background: linear-gradient(135deg, #2563eb, #10b981); }
-        /* Page Transition */
-        .page-enter { animation: fadeIn 0.6s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <title>SVG GaaS 治理即服務平台｜WesmartAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="antialiased selection:bg-blue-500/30">
-    <div id="root"></div>
+<body data-lang="zh" data-page="other" data-alt="ohacss.html">
+<div id="site-header"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
+<main>
+    <section class="hero">
+        <div class="container container--narrow">
+            <div class="reveal">
+                <span class="badge">企業合規中樞（Compliance Control Center）</span>
+                <h1>SVG GaaS 平台<br><span class="gradient-text">治理即服務（Governance-as-a-Service）</span></h1>
+                <p class="lead">橋接 <strong class="text-strong">SVG 矽裁決閘（硬體）</strong>與<strong class="text-strong">歐盟《AI 法案》稽核（法規）</strong>的雲端平台。管理設備規則包、擷取不可竄改之日誌，並一鍵產出合規證據鏈。</p>
+                <div class="btn-row"><a class="btn btn--primary" href="#features">探索平台核心能力</a></div>
+            </div>
+        </div>
+    </section>
 
-        const Icon = ({ path, size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
-                {path}
-            </svg>
-        );
+    <section class="section section--alt" id="features">
+        <div class="container split">
+            <div class="reveal">
+                <span class="badge">動態策略佈署</span>
+                <h2>規則包管理<br><span class="gradient-text">集中式 OTA 控制</span></h2>
+                <p class="muted">硬體級安全不代表僵化的限制。SVG GaaS 平台允許管理者同步管理大量邊緣設備，動態部署、版本化並管理特定的物理安全邊界。</p>
+                <ul class="check-list">
+                    <li><strong class="text-strong">無線更新（OTA）規則推送：</strong>安全地將最新的安全參數（例如：最大扭力、速度極限）直接寫入邊緣設備的 SVG 硬體 SSRAM 之中。</li>
+                    <li><strong class="text-strong">版本防降級保護：</strong>硬體級的密碼學雜湊驗證，徹底防止未經授權的版本降級或惡意規則竄改。</li>
+                </ul>
+            </div>
+            <div class="card reveal">
+                <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg></div>
+                <h3>全球設備拓樸</h3>
+                <p class="muted">透過單一儀表板管理各地的邊緣 AI 節點。</p>
+            </div>
+        </div>
+    </section>
 
-        const Icons = {
-            ChevronLeft: <polyline points="15 18 9 12 15 6" />
-        };
+    <section class="section" id="svg-control">
+        <div class="container split">
+            <div class="video-frame reveal">
+                <video src="gaas_mvp.webm" autoplay loop muted playsinline controls preload="metadata">您的瀏覽器不支援影片播放。</video>
+            </div>
+            <div class="reveal">
+                <span class="badge badge--green">即時裁決展示</span>
+                <h2>SVG 中控系統</h2>
+                <p class="muted">本影片為 SVG 於線上（inline）運行時的即時裁決畫面。SVG 以雙 PHY 架構實體串接於指令路徑上（入口 svglan1 擷取 NPU 指令、出口 svglan2 送出），閘門狀態為 ONLINE，硬體獨立於 AI 系統之外。</p>
+                <p class="muted">畫面中每一條 NPU 指令均經 FPGA 硬體邏輯即時裁決，並顯示完整判斷依據。例如：</p>
+                <ul class="example-list">
+                    <li>「馬達轉速 498rpm」對照規則「≥500rpm」→ BLOCK（低於下限，阻斷）</li>
+                    <li>「夾取力度 88N」符合規則（≤100N）→ PASS（放行）</li>
+                    <li>「夾取力度 113N」超出規則（≤100N）→ BLOCK（阻斷）</li>
+                </ul>
+                <p class="muted">累計裁決次數即時追蹤。右側封包解讀區可回溯每一次裁決的完整證據鏈：NPU 入口原始封包、欄位解析、違規碼（violation_code），以及該次裁決所依據之規則庫 SHA-256 指紋（407f4c4c...），用以驗證線上規則庫與燒錄版本一致。</p>
+                <div class="callout"><strong class="text-strong">關鍵在於：</strong>通過裁決（PASS）的封包才會實體出現於出口線路；被阻斷（BLOCK）的封包在閘門即消失，物理上不存在於下游線路。這並非軟體層的「標記攔截」，而是硬體層的物理阻斷——被裁決為違規的 AI 指令，根本上無法抵達機台。</div>
+            </div>
+        </div>
+    </section>
+</main>
 
-        const WIcon = ({ name, className, size }) => <Icon path={Icons[name]} className={className} size={size} />;
-
-        const Footer = () => (
-            <footer className="bg-slate-900 border-t border-slate-800 pt-16 pb-8 text-slate-400 mt-20">
-                <div className="max-w-7xl mx-auto px-6">
-                    <div className="grid md:grid-cols-3 gap-8 mb-12">
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">可信智慧整合</h4>
-                            <p className="text-sm leading-relaxed mb-4">
-                                讓信任清晰可見。<br/>
-                                矽級別的物理隔離：實體 AI (Physical AI) 的終極合規防禦。
-                            </p>
-                        </div>
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">聯絡我們</h4>
-                            <ul className="space-y-2 text-sm">
-                                <li><i className="fas fa-map-marker-alt mr-2 w-4 text-center"></i>台南市佳里區光明街 68 號 1 樓</li>
-                                <li><i className="fas fa-phone mr-2 w-4 text-center"></i>+886-912-310570</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 className="text-white text-lg font-bold mb-4">網站導覽</h4>
-                            <ul className="space-y-2 text-sm">
-                                <li><a href="index2.html" className="hover:text-blue-400 transition text-left block">首頁</a></li>
-                                <li><span className="text-slate-500 cursor-default block">GaaS 平台</span></li>
-                                <li><a href="report2.html" className="hover:text-blue-400 transition text-left block">驗證報告</a></li>
-                                <li><a href="tech-dd2.html" className="hover:text-blue-400 transition text-left block">技術盡職調查 (Tech DD)</a></li>
-                                <li><a href="rtl-wrapper2.html" className="hover:text-blue-400 transition text-left block">RTL 架構規格</a></li>
-                                <li><a href="founder2.html" className="hover:text-blue-400 transition text-left block">創辦人</a></li>
-                                <li className="pt-2"><a href="ohacss.html" className="text-blue-400 hover:text-blue-300 font-bold transition text-left block flex items-center gap-2"><i className="fas fa-globe"></i> English (EN)</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
-                        <p>&copy; 2026 可信智慧整合有限公司 (WesmartAI Co., Ltd.) 版權所有</p>
-                        <p className="mt-2 md:mt-0">統一編號：42917004</p>
-                    </div>
-                </div>
-            </footer>
-        );
-
-        const GaaSPage = () => {
-            useEffect(() => {
-                document.body.style.backgroundColor = "#0b1120";
-                AOS.init({ once: true, offset: 100, duration: 800, easing: 'ease-out-cubic' });
-            }, []);
-
-            return (
-                <div className="text-slate-200 page-enter font-sans">
-                    <nav className="fixed w-full top-0 z-50 glass-nav transition-all">
-                        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-                            <a href="index2.html" className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition">
-                                <div className="w-8 h-8 accent-gradient rounded flex items-center justify-center shadow-lg shadow-blue-500/20">
-                                    <span className="font-bold text-white">W</span>
-                                </div>
-                                <div>
-                                    <div className="font-bold text-lg tracking-tight text-white">可信智慧整合</div>
-                                    <div className="text-[10px] text-slate-400 uppercase tracking-widest">WesmartAI Co., Ltd.</div>
-                                </div>
-                            </a>
-                            <div className="hidden md:flex text-sm font-bold text-slate-300 gap-8 items-center">
-                                <a href="index2.html#architecture" className="hover:text-white transition">系統架構</a>
-                                <span className="text-blue-400 cursor-default border-b-2 border-blue-400 pb-1">GaaS 平台</span>
-                                <a href="report2.html" className="hover:text-white transition">驗證報告</a>
-                                <a href="tech-dd2.html" className="hover:text-white transition">Tech DD</a>
-                                <a href="rtl-wrapper2.html" className="hover:text-white transition">RTL 規格</a>
-                                <a href="founder2.html" className="hover:text-white transition">創辦人</a>
-                                <a href="ohacss.html" className="px-3 py-1 rounded-full border border-slate-600 hover:bg-slate-800 hover:text-white transition text-xs font-bold tracking-wider">EN</a>
-                            </div>
-                        </div>
-                    </nav>
-
-                    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-                        <div className="absolute inset-0 bg-slate-900">
-                            <div className="absolute top-0 right-0 w-3/4 h-full bg-gradient-to-l from-blue-900/30 to-transparent"></div>
-                            <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
-                            <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-[#0b1120] to-transparent"></div>
-                        </div>
-                        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className="text-center max-w-4xl mx-auto" data-aos="fade-up">
-                                <div className="inline-flex items-center justify-center p-2 bg-blue-900/40 border border-blue-500/30 rounded-full mb-6 shadow-sm">
-                                    <span className="text-blue-300 font-bold px-3 tracking-wider text-xs uppercase">企業合規中樞 (Compliance Control Center)</span>
-                                </div>
-                                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-8 tracking-tight drop-shadow-lg">
-                                    SVG GaaS 平台<br/>
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">治理即服務 (Governance-as-a-Service)</span>
-                                </h1>
-                                <p className="text-xl text-slate-300 mb-10 max-w-3xl mx-auto leading-relaxed font-light">
-                                    橋接<strong className="text-white">實體矽裁決閘 (硬體)</strong>與<strong className="text-white">歐盟《AI 法案》稽核 (法規)</strong>的終極雲端平台。即時管理全球設備規則包、擷取不可竄改之日誌，並一鍵產出合規證據鏈。
-                                </p>
-                                <div className="flex flex-col sm:flex-row justify-center gap-4">
-                                    <a href="#features" className="px-8 py-4 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-500 transition shadow-[0_0_20px_rgba(37,99,235,0.4)] transform hover:-translate-y-1">探索平台核心能力</a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section id="features" className="py-24 bg-[#0a0f1c] relative border-t border-slate-800">
-                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                            <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-                                <div className="mb-12 lg:mb-0" data-aos="fade-right">
-                                    <div className="inline-flex items-center justify-center p-2 bg-indigo-900/40 rounded-lg mb-6 border border-indigo-500/30">
-                                        <span className="text-indigo-400 font-bold px-3 tracking-wider text-xs uppercase">動態策略佈署</span>
-                                    </div>
-                                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 tracking-tight">大規模規則包管理<br/><span className="text-indigo-400">集中式 OTA 控制</span></h2>
-                                    <p className="text-slate-400 leading-relaxed mb-6">
-                                        硬體級安全不代表僵化的限制。SVG GaaS 平台允許管理者同步對數以萬計的邊緣設備，動態部署、版本化並管理特定的物理安全邊界。
-                                    </p>
-                                    <ul className="space-y-4">
-                                        <li className="flex items-start">
-                                            <i className="fas fa-check-circle text-indigo-500 mt-1 mr-3"></i>
-                                            <span className="text-slate-300"><strong>無線更新 (OTA) 規則推送：</strong> 安全地將最新的安全參數 (例如：最大扭力、速度極限) 直接寫入邊緣設備的 SVG 硬體 SSRAM 之中。</span>
-                                        </li>
-                                        <li className="flex items-start">
-                                            <i className="fas fa-check-circle text-indigo-500 mt-1 mr-3"></i>
-                                            <span className="text-slate-300"><strong>版本防降級保護：</strong> 硬體級的密碼學雜湊驗證，徹底防止未經授權的版本降級或惡意規則篡改。</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div className="glass-card p-10 relative overflow-hidden flex items-center justify-center min-h-[350px]" data-aos="fade-left">
-                                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/20 to-transparent"></div>
-                                    <div className="relative z-10 text-center floating-element">
-                                        <div className="text-7xl text-indigo-400 mb-6 drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]">
-                                            <i className="fas fa-network-wired"></i>
-                                        </div>
-                                        <h3 className="text-xl font-bold text-white mb-2">全球設備拓樸</h3>
-                                        <p className="text-sm text-slate-400">透過單一儀表板管理超過 10,000 個邊緣 AI 節點。</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* SVG Central Control Video Section */}
-                    <section id="svg-control" className="py-24 bg-slate-900 relative border-t border-slate-800">
-                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                            <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-                                <div className="mb-12 lg:mb-0" data-aos="fade-right">
-                                    <div className="glass-card rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-black/50">
-                                        <video 
-                                            src="gaas_mvp.webm" 
-                                            className="w-full h-auto aspect-video object-cover" 
-                                            autoPlay 
-                                            loop 
-                                            muted 
-                                            controls
-                                        >
-                                            您的瀏覽器不支援影片播放。
-                                        </video>
-                                    </div>
-                                </div>
-                                <div data-aos="fade-left">
-                                    <div className="inline-flex items-center justify-center p-2 bg-rose-900/40 rounded-lg mb-6 border border-rose-500/30">
-                                        <span className="text-rose-400 font-bold px-3 tracking-wider text-xs uppercase">即時裁決展示</span>
-                                    </div>
-                                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 tracking-tight">SVG 中控系統</h2>
-                                    
-                                    <div className="space-y-4 text-slate-300 leading-relaxed text-sm">
-                                        <p>
-                                            本影片為 SVG 於線上 (inline) 運行時的即時裁決畫面。SVG 以雙 PHY 架構實體串接於指令路徑上 (入口 svglan1 擷取 NPU 指令、出口 svglan2 送出)，閘門狀態為 ONLINE，硬體獨立於 AI 系統之外。
-                                        </p>
-                                        <p>
-                                            畫面中每一條 NPU 指令均經 FPGA 硬體邏輯即時裁決，並顯示完整判斷依據。例如：
-                                        </p>
-                                        <ul className="list-disc pl-5 space-y-2 text-slate-400">
-                                            <li>「馬達轉速 498rpm」對照規則「≥500rpm」→ <strong className="text-rose-400">BLOCK</strong> (低於下限，阻斷)</li>
-                                            <li>「夾取力度 88N」符合規則 (≤100N)→ <strong className="text-emerald-400">PASS</strong> (放行)</li>
-                                            <li>「夾取力度 113N」超出規則 (≤100N)→ <strong className="text-rose-400">BLOCK</strong> (阻斷)</li>
-                                        </ul>
-                                        <p>
-                                            累計已裁決等等。右側封包解讀區可回溯每一次裁決的完整證據鏈：NPU 入口原始封包、欄位解析、違規碼 (violation_code)，以及該次裁決所依據之規則庫 SHA-256 指紋 (407f4c4c...)，用以驗證線上規則庫與燒錄版本一致。
-                                        </p>
-                                        <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 mt-6 shadow-inner">
-                                            <p className="font-medium text-slate-200">
-                                                <span className="text-rose-400 mr-2 font-bold">關鍵在於：</span>
-                                                通過裁決 (PASS) 的封包才會實體出現於出口線路；被阻斷 (BLOCK) 的封包在閘門即消失，物理上不存在於下游線路。這並非軟體層的「標記攔截」，而是硬體層的物理阻斷——被判定為違規的 AI 指令，根本上無法抵達機台。
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                </div>
-            );
-        };
-
-        const App = () => (
-            <>
-                <GaaSPage />
-                <Footer />
-            </>
-        );
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+<div id="site-footer"></div>
+<script src="assets/layout.js"></script>
 </body>
 </html>

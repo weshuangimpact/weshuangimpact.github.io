@@ -1,277 +1,133 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>矽智財技術報告 | 歐盟 AI 法案硬體合規</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif; background-color: #0f172a; color: #e2e8e0; }
-        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .accent-gradient { background: linear-gradient(135deg, #2563eb, #10b981); }
-        .section-card { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
-        h1, h2, h3, h4 { color: #f8fafc; font-weight: 600; }
-        .data-value { color: #38bdf8; font-weight: 700; font-size: 1.5rem; }
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th, td { border: 1px solid #334155; padding: 0.75rem; text-align: left; font-size: 0.875rem; }
-        th { background-color: #0f172a; color: #94a3b8; font-size: 0.875rem; }
-        tr:nth-child(even) { background-color: #0f172a; }
-    </style>
+    <title>驗證報告｜WesmartAI</title>
+    <meta name="description" content="SVG 矽裁決閘產品原型驗證報告：專為實體 AI 打造的硬體強制歐盟 AI 法案合規。">
+    <link rel="alternate" hreflang="en" href="https://wesmartai.net/report.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="antialiased pt-20 flex flex-col min-h-screen">
+<body data-lang="zh" data-page="report" data-alt="report.html">
+<div id="site-header"></div>
 
-    <nav class="fixed w-full top-0 z-50 glass-nav transition-all">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="index2.html" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition">
-                <div class="w-8 h-8 accent-gradient rounded flex items-center justify-center shadow-lg shadow-blue-500/20">
-                    <span class="font-bold text-white">W</span>
-                </div>
-                <div>
-                    <div class="font-bold text-lg tracking-tight text-white">可信智慧整合</div>
-                    <div class="text-[10px] text-slate-400 uppercase tracking-widest">WesmartAI Co., Ltd.</div>
-                </div>
-            </a>
-            <div class="hidden md:flex text-sm font-medium text-slate-300 gap-8 items-center">
-                <a href="index2.html" class="hover:text-white transition">架構總覽</a>
-                <a href="ohacss2.html" class="hover:text-white transition">產品</a>
-                <span class="text-blue-400 cursor-default border-b-2 border-blue-400 pb-1">驗證報告</span>
-                <a href="tech-dd2.html" class="hover:text-white transition">Tech DD</a>
-                <a href="rtl-wrapper2.html" class="hover:text-white transition">RTL 規格</a>
-                <a href="founder2.html" class="hover:text-white transition">創辦人</a>
-                <a href="report.html" class="px-3 py-1 rounded-full border border-slate-600 hover:bg-slate-800 hover:text-white transition text-xs font-bold tracking-wider">EN</a>
-            </div>
+<main>
+    <section class="page-hero">
+        <div class="container container--narrow">
+            <span class="badge">執行摘要</span>
+            <h1>產品原型驗證報告</h1>
+            <p class="page-hero__sub">硬體強制歐盟 AI 法案合規：專為實體 AI 打造</p>
         </div>
-    </nav>
+    </section>
 
-    <header class="pt-12 mb-8 text-center">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/30 border border-blue-700/50 text-blue-400 text-xs font-bold uppercase tracking-widest mb-6">
-                執行摘要
+    <section class="section section--flush">
+        <div class="container container--narrow">
+            <div class="card reveal">
+                <h3>實體層驗證報告</h3>
+                <p class="statement">* 驗證聲明：規則正確設定，SVG 連續執行 100 萬次，零誤判。此架構將法規合規任務卸載至獨立的實體邊界，直接解放模型的運算資源，消弭幻覺帶來的實體風險。</p>
             </div>
-            <h1 class="text-3xl md:text-5xl font-black text-white mb-6 leading-tight tracking-tight">
-                產品原型驗證報告 <br/>
-                <span class="text-2xl md:text-3xl text-slate-400 font-medium">硬體強制歐盟 AI 法案合規：專為實體 AI 打造</span>
-            </h1>
-            <p class="text-slate-400 mt-2 mb-8">實體層驗證與成熟晶片架構報告</p>
-            
-            <div class="max-w-3xl mx-auto mt-4 text-left">
-                <p class="text-emerald-400/90 text-xs leading-relaxed border-l-2 border-emerald-500 pl-3">
-                    <strong>* 硬體驗證聲明：</strong> 本次佈線後靜態時序分析係於成熟晶片平台上執行。達成精確的一百一十一奈秒硬體比對，且總負時序寬裕度完全為零。此架構將法規合規任務卸載至絕對的實體邊界，直接解放模型的運算資源，消弭幻覺帶來的實體風險。
-                </p>
-            </div>
-        </div>
-    </header>
 
-    <main class="max-w-5xl mx-auto px-6 pb-12 flex-grow mt-6">
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">1. 合規驅動概述</h2>
-                <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                    鎖定全球高風險實體自動化系統面臨歐盟法案的嚴格義務。純軟體的防護無法保證確定性的物理安全。本專案開發了一套純硬體裁決引擎 (SVG)，能將機率性的輸出強制轉換為具備法律防禦力、擁有絕對邊界限制的實體動作。
-                </p>
-                <ul class="list-disc list-inside text-sm text-slate-300">
-                    <li><strong>目標：</strong> 透過純實體層、無信任假設的比對執行，確保證據保存絕對保全。</li>
-                    <li><strong>應用場景：</strong> 高風險邊緣運算 (工業、車用、醫療、無人機)。</li>
+            <div class="report-section reveal">
+                <h2>1. 合規驅動概述</h2>
+                <p>鎖定全球高風險實體自動化系統面臨歐盟《AI 法案》的嚴格義務。純軟體的防護無法保證確定性的物理安全。本專案開發了一套純硬體的 SVG 矽裁決閘，能將機率性的輸出強制轉換為具備法律防禦力、擁有絕對邊界限制的實體動作。</p>
+                <ul class="check-list">
+                    <li><strong class="text-strong">目標：</strong>透過純實體層、無信任假設的比對執行，確保證據保存絕對保全。</li>
+                    <li><strong class="text-strong">應用場景：</strong>高風險邊緣運算（工業、車用、醫療、無人機）。</li>
                 </ul>
-            </section>
+            </div>
 
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">2. SVG 系統架構</h2>
-                <div class="bg-slate-900 p-4 rounded text-sm font-mono text-slate-300 border border-slate-700">
-                    <p class="text-slate-400">推論晶片 (NPU)</p>
-                    <p class="text-slate-500 py-1 pl-4">↓ (機率性輸出 / 潛在失控指令)</p>
-                    <p class="text-sky-400 font-bold">矽裁決閘 SVG (實體海關邊界)</p>
-                    <p class="text-slate-500 py-1 pl-4">├─ 確定性裁決 → <span class="text-emerald-400">安全控制器 (Safety PLC)</span></p>
-                    <p class="text-slate-500 pl-4">└─ 晶片級證據 → <span class="text-indigo-400">內建實體 SHA256 雜湊鏈</span></p>
-                </div>
-            </section>
-        </div>
+            <div class="report-section reveal">
+                <h2>2. SVG 系統架構</h2>
+<div class="diagram">推論晶片（NPU）
+   ↓（機率性輸出／潛在失控指令）
+SVG 矽裁決閘（獨立硬體閘門）
+   ├─ 確定性裁決 → Safety PLC（安全控制器）
+   └─ 晶片級證據 → 密碼學證據鏈（SHA-256）</div>
+            </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">3. 歐盟法規映射</h2>
-                <div class="bg-slate-900 p-4 rounded border border-slate-700 text-slate-300 text-sm leading-relaxed space-y-3">
-                    <p><strong>[+] 第 14 條 (人類監督)：</strong><br> <span class="text-slate-400">純粹的數位邏輯電路強制攔截，將安全規則轉化為機器速度級的硬體斷路。</span></p>
-                    <p><strong>[+] 第 12 條 (紀錄保存)：</strong><br> <span class="text-slate-400">獨立晶片徹底繞過系統，密碼學封裝確保事故證據保全，滿足嚴苛的究責需求。</span></p>
-                    <p><strong>[+] 第 15 條 (網路安全與強健性)：</strong><br> <span class="text-slate-400">無作業系統，免疫所有軟體與網路漏洞，建立堅固的防線。</span></p>
-                </div>
-            </section>
-
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">4. 硬體資料流向</h2>
-                <ul class="space-y-3 text-sm text-slate-300">
-                    <li><strong class="text-sky-400">輸入端：</strong> 接收非確定性的神經網路指令。</li>
-                    <li><strong class="text-emerald-400">控制輸出 (至 PLC)：</strong> 於物理層面強制攔截違規動作，每筆指令通過比對才能放行，無須 OS 介入。</li>
-                    <li><strong class="text-indigo-400">證據輸出：</strong> 即時裁決並寫入不可篡改的證據鏈。</li>
+            <div class="report-section reveal">
+                <h2>3. 歐盟法規映射</h2>
+                <ul class="check-list">
+                    <li><strong class="text-strong">第 14 條（人類監督）：</strong>純粹的數位邏輯電路強制攔截，將安全規則轉化為機器速度級的硬體斷路。</li>
+                    <li><strong class="text-strong">第 12 條（紀錄保存）：</strong>獨立晶片徹底繞過系統，密碼學封裝確保事故證據保全，滿足嚴苛的究責需求。</li>
+                    <li><strong class="text-strong">第 15 條（網路安全與強健性）：</strong>無作業系統，免疫所有軟體與網路漏洞，建立堅固的防線。</li>
                 </ul>
-            </section>
-        </div>
-
-        <section class="section-card border-cyan-900/30">
-            <div class="flex justify-between items-center border-b border-slate-600 mb-4 pb-2">
-                <h2 class="text-xl">5. 產品原型實體層驗證</h2>
-                <span class="bg-cyan-900/40 border border-cyan-500/50 text-cyan-400 text-xs px-2 py-1 rounded uppercase tracking-wider">成熟晶片實證數據</span>
             </div>
-            
-            <div class="mb-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="lg:col-span-2">
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                        為確保能順利以「外接型硬體」導入市場，提供極低導入摩擦，核心邏輯已在成熟的晶片架構上針對高達四千零九十六項規則巨集進行了實體驗證。我們解鎖了極高的攔截速度，且完美維持零誤差的絕對決定性保證。
-                    </p>
-                </div>
-                
-                <div class="bg-cyan-900/20 border border-cyan-700/50 rounded-lg p-4 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
-                    <h4 class="text-cyan-400 text-sm font-bold mb-2"><i class="fas fa-microchip mr-2"></i>極限輕量化與規則滿載</h4>
-                    <p class="text-slate-300 text-xs leading-relaxed">
-                        針對四千多條安規的龐大巨集，我們的架構僅佔用入門級成熟晶片約百分之三十的邏輯資源。極限輕量化大幅壓低了實體 BOM 成本，且單一模組即可同時看管約四十隻機械手臂。
-                    </p>
-                </div>
 
-                <div class="bg-emerald-900/20 border border-emerald-700/50 rounded-lg p-4 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
-                    <h4 class="text-emerald-400 text-sm font-bold mb-2"><i class="fas fa-bolt mr-2"></i>奈秒級極速攔截</h4>
-                    <p class="text-slate-300 text-xs leading-relaxed">
-                        實測數據顯示，硬體比對可在精確的一百一十一奈秒內完成。這速度超越人類眨眼百萬倍，保證了無感延遲，在異常訊號觸達機台前即刻強制切斷。
-                    </p>
-                </div>
+            <div class="report-section reveal">
+                <h2>4. 硬體資料流向</h2>
+                <ul class="check-list">
+                    <li><strong class="text-strong">輸入端：</strong>接收非確定性的神經網路指令。</li>
+                    <li><strong class="text-strong">控制輸出（至 PLC）：</strong>於物理層面強制攔截違規動作，每筆指令通過比對才能放行，無須 OS 介入。</li>
+                    <li><strong class="text-strong">證據輸出：</strong>即時裁決並寫入不可竄改的證據鏈。</li>
+                </ul>
             </div>
-        </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section class="section-card">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">6. 原型驗證指標</h2>
-                <table class="text-center">
-                    <thead>
-                        <tr>
-                            <th class="text-left w-1/2">評估指標</th>
-                            <th class="text-center text-cyan-400 w-1/2">實證結果</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">硬體比對時間</td>
-                            <td class="text-cyan-400 font-bold">111 奈秒</td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">單筆規則裁定時間</td>
-                            <td class="text-cyan-400 font-bold">82 微秒</td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">支援規則數量</td>
-                            <td class="text-cyan-400 font-bold">4096 項</td>
-                        </tr>
-                        <tr>
-                            <td class="font-medium text-slate-200 text-left">總負時序寬裕度</td>
-                            <td class="text-cyan-400 font-bold">完全為零</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <p class="text-slate-400 text-[10px] mt-3 italic">* 矽智財與實體機皆已建構完畢，準備好進入工廠進行場域驗證。</p>
-            </section>
-
-            <section class="section-card bg-slate-800/30">
-                <h2 class="text-xl mb-4 border-b border-slate-600 pb-2">7. 無誤差執行保證</h2>
-                <div class="bg-slate-900 p-5 rounded border border-slate-700">
-                    <div class="flex justify-between items-center w-full mb-3">
-                        <div class="text-slate-400 text-xs uppercase tracking-wider text-left">時序違規容忍度<br><span class="text-emerald-500 font-bold normal-case text-sm">物理正確性</span></div>
-                        <div class="text-emerald-400 font-bold text-3xl">T N S = 0</div>
+            <div class="report-section reveal">
+                <h2>5. 產品原型實體層驗證</h2>
+                <p>為確保能順利以「外接型硬體」導入市場，提供極低導入摩擦，硬體 SVG 裁決盒原型機已於 2026/06 驗證完成。</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>物理級阻斷</h3>
+                        <p class="muted">獨立於作業系統與 AI 模型之外，於實體底層攔截指令漂移與危險輸出。</p>
                     </div>
-                    <div class="border-t border-slate-700/50 pt-3 mt-2 text-left">
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            驗證結果顯示無任何時序違規。這意味著 SVG 作為一套純粹的數位邏輯電路，其裁決時間絕對固定。在處理指令時，物理上不會發生判斷錯誤，徹底根除失控風險。
-                        </p>
+                    <div class="card">
+                        <h3>隨插即用</h3>
+                        <p class="muted">標準化外掛硬體，安全規則直接燒錄；無須改寫機台底層程式或破壞原廠保固。</p>
                     </div>
                 </div>
-            </section>
-        </div>
-
-        <section class="section-card border-emerald-700 bg-slate-800/50">
-            <h2 class="text-xl mb-4 border-b border-emerald-800 pb-2 text-emerald-400">8. 競爭定位與法理護城河</h2>
-            <p class="text-slate-300 text-sm mb-4">為何現有方案無法滿足真正的物理與合規需求。</p>
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm min-w-[600px]">
-                    <thead>
-                        <tr>
-                            <th class="bg-slate-900 text-center w-1/4">解決方案</th>
-                            <th class="bg-slate-900 text-center w-1/4">類型與導入特性</th>
-                            <th class="bg-slate-900 text-center w-1/4">導入成本與缺點</th>
-                            <th class="bg-slate-900 text-emerald-400 border-emerald-700/50 text-center w-1/4">WesmartAI SVG</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">知名軟體護欄平台</td>
-                            <td class="text-slate-400 text-center">軟體平台 / 即時作業系統</td>
-                            <td class="text-rose-400 text-center">高整合成本，導入週期長</td>
-                            <td rowspan="4" class="bg-emerald-900/20 border-emerald-700/50 align-top p-4">
-                                <ul class="space-y-2 text-emerald-300 text-left mx-auto w-fit">
-                                    <li><i class="fas fa-check mr-2"></i><strong>純實體層硬體隔離</strong></li>
-                                    <li><i class="fas fa-check mr-2"></i><strong>外接式低改造成本</strong></li>
-                                    <li><i class="fas fa-check mr-2"></i><strong>無須綁定特定運算品牌</strong></li>
-                                    <li><i class="fas fa-check mr-2"></i><strong>降低安規導入門檻</strong></li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">GPU 原廠安全模組</td>
-                            <td class="text-slate-400 text-center">硬體加軟體生態系</td>
-                            <td class="text-yellow-400 text-center">受限於單一生態綁定</td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">生成式安規過濾器</td>
-                            <td class="text-slate-400 text-center">純軟體平台</td>
-                            <td class="text-rose-400 text-center">易受模型本身失誤影響</td>
-                        </tr>
-                        <tr>
-                            <td class="font-semibold text-slate-200 text-center">自研軟韌體方案</td>
-                            <td class="text-slate-400 text-center">自行整合開發</td>
-                            <td class="text-yellow-400 text-center">高昂的維護與驗證成本</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
-            <p class="text-slate-400 text-xs mt-3 italic">* 專利佈局涵蓋硬體隔離閘與軟體裁決閘，佔據了全市場唯一的「具備證據保全的物理海關」。</p>
-        </section>
 
-    </main>
-    
-    <footer class="bg-[#070b14] border-t border-slate-800 pt-16 pb-8 text-slate-400 mt-auto">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
-                <div>
-                    <h4 class="text-white text-lg font-bold mb-4">可信智慧整合</h4>
-                    <p class="text-sm leading-relaxed mb-4">
-                        讓信任清晰可見。<br/>
-                        矽級別的物理隔離：實體智慧系統的終極合規防禦。
-                    </p>
+            <div class="report-section reveal">
+                <h2>6. 原型驗證指標</h2>
+                <div class="table-wrap">
+                    <table class="data">
+                        <thead><tr><th>評估指標</th><th>驗證結果</th></tr></thead>
+                        <tbody>
+                            <tr><td>連續執行次數（規則正確設定）</td><td class="value">1,000,000 次</td></tr>
+                            <tr><td>誤判</td><td class="value">零誤判</td></tr>
+                            <tr><td>裁決方式</td><td class="value">純硬體裁決</td></tr>
+                            <tr><td>越界指令阻斷</td><td class="value">100% 物理強制阻斷</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div>
-                    <h4 class="text-white text-lg font-bold mb-4">聯絡我們</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><i class="fas fa-map-marker-alt mr-2 w-4 text-center"></i>台南市佳里區光明街68號1樓</li>
-                        <li><i class="fas fa-phone mr-2 w-4 text-center"></i>+886-912-310570</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white text-lg font-bold mb-4">網站導覽</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="index2.html" class="hover:text-white transition text-left block">首頁</a></li>
-                        <li><a href="ohacss2.html" class="hover:text-blue-400 transition text-left block">GaaS 平台</a></li>
-                        <li><a href="tech-dd2.html" class="hover:text-blue-400 transition text-left block">技術盡職調查 (Tech DD)</a></li>
-                        <li><a href="rtl-wrapper2.html" class="hover:text-blue-400 transition text-left block">RTL 架構規格</a></li>
-                        <li><a href="founder2.html" class="hover:text-blue-400 transition text-left block">創辦人</a></li>
-                        <li class="pt-2"><a href="report.html" class="text-blue-400 hover:text-blue-300 font-bold transition text-left block flex items-center gap-2"><i class="fas fa-globe"></i> English (EN)</a></li>
-                    </ul>
-                </div>
+                <p class="footnote">* 矽智財與實體機皆已建構完畢，準備好進入工廠進行場域驗證。</p>
             </div>
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
-                <p>&copy; 2026 可信智慧整合有限公司 (WesmartAI Co., Ltd.). All rights reserved.</p>
-                <p class="mt-2 md:mt-0">統一編號: 42917004</p>
+
+            <div class="report-section reveal">
+                <h2>7. 零誤判</h2>
+                <div class="card big-figure">
+                    <div class="stat__label">連續執行 100 萬次</div>
+                    <div class="big-figure__value gradient-text">零誤判</div>
+                </div>
+                <p>規則正確設定，SVG 連續執行 100 萬次，零誤判。SVG 作為一套純粹的數位邏輯電路，每一次裁決都在硬體中完成，獨立於作業系統與 AI 模型之外；違規的 AI 指令在抵達機台之前即遭物理阻斷。</p>
+            </div>
+
+            <div class="report-section reveal">
+                <h2>8. 競爭定位與專利護城河</h2>
+                <p class="muted">為何現有方案無法滿足真正的物理與合規需求。</p>
+                <div class="table-wrap">
+                    <table class="data">
+                        <thead><tr><th>解決方案</th><th>類型與導入特性</th><th>導入成本與缺點</th></tr></thead>
+                        <tbody>
+                            <tr class="is-highlight"><td><strong class="text-strong">WesmartAI SVG</strong></td><td>純實體層硬體隔離<br>外接式低改造成本</td><td>平台中立：無須綁定特定運算品牌<br>降低安規導入門檻</td></tr>
+                            <tr><td>知名軟體護欄平台</td><td>軟體平台／即時作業系統</td><td>高整合成本，導入週期長</td></tr>
+                            <tr><td>GPU 原廠安全模組</td><td>硬體加軟體生態系</td><td>受限於單一生態綁定</td></tr>
+                            <tr><td>生成式安規過濾器</td><td>純軟體平台</td><td>易受模型本身失誤影響</td></tr>
+                            <tr><td>自研軟韌體方案</td><td>自行整合開發</td><td>高昂的維護與驗證成本</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="footnote">* 我們的四項核心發明專利——AI Agent 協作證據鏈、AI 飛行紀錄儀、AI 硬體隔離裁決架構、AI 帶外安全治理架構——涵蓋獨立硬體裁決與證據保全。</p>
             </div>
         </div>
-    </footer>
+    </section>
+</main>
 
+<div id="site-footer"></div>
+<script src="assets/layout.js"></script>
 </body>
 </html>
