@@ -19,6 +19,7 @@
   --amber: #fbbf24;
   --grad-text: linear-gradient(to right, #60a5fa, #34d399);
   --grad-accent: linear-gradient(135deg, #2563eb, #10b981);
+  --grad-teal: linear-gradient(135deg, #0f766e, #14b8a6);
   --radius: 16px;
   --radius-sm: 10px;
   --header-h: 72px;
@@ -157,6 +158,12 @@ p { margin: 0 0 1em; }
 .flow-strip__core { padding: 6px 16px; border-radius: 10px; background: var(--grad-accent); color: #fff; font-weight: 900; letter-spacing: 0.05em; }
 .flow-strip__arrow { color: var(--blue); font-weight: 700; }
 .flow-strip__note { flex-basis: 100%; color: var(--muted); font-size: 0.9rem; margin: 0; }
+.flow-strip__core--teal { background: var(--grad-teal); }
+.product-line + .product-line { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--border); }
+.product-line__head { margin-bottom: 28px; }
+.product-line__title { font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 800; margin-bottom: 8px; }
+.product-line__desc { color: var(--muted); margin: 0; max-width: 760px; }
+.product-line .flow-strip { margin-top: 28px; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -291,6 +298,7 @@ table.data td.value { font-weight: 700; color: var(--green); }
   .hero { padding: 56px 0 64px; }
   .page-hero { padding: 48px 0 32px; }
   .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .product-line + .product-line { margin-top: 44px; padding-top: 40px; }
   .card, .card__body { padding: 22px; }
   .btn-row .btn { width: 100%; }
   .brand__sub { display: none; }

@@ -75,57 +75,78 @@
             <div class="section-head reveal">
                 <span class="badge">專利</span>
                 <h2>四項核心發明專利</h2>
-                <p class="lead">四項核心發明專利已獲准，共同構成 WesmartAI 安全治理平台。</p>
+                <p class="lead">四項核心發明專利已獲准，構成兩條產品線：AI 飛行紀錄儀與 SVG 矽裁決閘，共同組成 WesmartAI 安全治理平台。</p>
             </div>
-            <div class="grid-4">
-                <article class="card patent-card reveal">
-                    <div class="patent-card__no">專利號 I923536</div>
-                    <h3>AI Agent 協作證據鏈</h3>
-                    <ul class="check-list small">
-                        <li>即時生成密碼學證據</li>
-                        <li>多 Agent 決策證據鏈</li>
-                        <li>AI Agent 治理報告</li>
-                    </ul>
-                    <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
-                </article>
-                <article class="card patent-card reveal">
-                    <div class="patent-card__no">專利號 I934835</div>
-                    <h3>AI 飛行紀錄儀</h3>
-                    <ul class="check-list small">
-                        <li>即時記錄完整指令</li>
-                        <li>記錄可重建、密碼學加密</li>
-                        <li>責任與決策可追溯</li>
-                    </ul>
-                    <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
-                </article>
-                <article class="card patent-card reveal">
-                    <div class="patent-card__no">專利號 I941542</div>
-                    <h3>AI 硬體隔離裁決架構</h3>
-                    <ul class="check-list small">
-                        <li>物理隔離安全硬體</li>
-                        <li>確定性硬體裁決</li>
-                        <li>硬體不可回溯證據保全</li>
-                    </ul>
-                    <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
-                </article>
-                <article class="card patent-card reveal">
-                    <div class="patent-card__no">專利號 I948767</div>
-                    <h3>AI 帶外安全治理架構</h3>
-                    <ul class="check-list small">
-                        <li>獨立信任邊界與帶外隔離部署</li>
-                        <li>決定性治理裁決與輸出控制</li>
-                        <li>可重放封存與第三方獨立驗證</li>
-                    </ul>
-                    <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
-                </article>
+            <div class="product-line">
+                <div class="product-line__head reveal">
+                    <h3 class="product-line__title">產品線一：AI 飛行紀錄儀（記錄與證據）</h3>
+                    <p class="product-line__desc">即時記錄 AI 的每一道指令與決策，自動生成密碼學證據鏈，事後可重建、可追溯。</p>
+                </div>
+                <div class="grid-2">
+                    <article class="card patent-card reveal">
+                        <div class="patent-card__no">專利號 I923536</div>
+                        <h3>AI Agent 協作證據鏈</h3>
+                        <ul class="check-list small">
+                            <li>即時生成密碼學證據</li>
+                            <li>多 Agent 決策證據鏈</li>
+                            <li>AI Agent 治理報告</li>
+                        </ul>
+                        <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
+                    </article>
+                    <article class="card patent-card reveal">
+                        <div class="patent-card__no">專利號 I934835</div>
+                        <h3>AI 飛行紀錄儀</h3>
+                        <ul class="check-list small">
+                            <li>即時記錄完整指令</li>
+                            <li>記錄可重建、密碼學加密</li>
+                            <li>責任與決策可追溯</li>
+                        </ul>
+                        <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
+                    </article>
+                </div>
+                <div class="flow-strip reveal">
+                    <span class="flow-strip__node">AI 指令／輸出</span>
+                    <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                    <span class="flow-strip__core flow-strip__core--teal">飛行紀錄儀</span>
+                    <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                    <span class="flow-strip__node">密碼學證據鏈・可重建可追溯</span>
+                </div>
             </div>
-            <div class="flow-strip reveal">
-                <span class="flow-strip__node">AI 指令／輸入</span>
-                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
-                <span class="flow-strip__core">SVG</span>
-                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
-                <span class="flow-strip__node">授權 Agent 執行</span>
-                <p class="flow-strip__note">僅放行經 SVG 裁決與許可之指令。人機協同（HITL）治理：人類定義安全規則與 AI Agent 合規政策，可即時中止、介入。</p>
+            <div class="product-line">
+                <div class="product-line__head reveal">
+                    <h3 class="product-line__title">產品線二：SVG 矽裁決閘（裁決與阻斷）</h3>
+                    <p class="product-line__desc">AI 指令執行前先經獨立硬體裁決，只放行合規指令。</p>
+                </div>
+                <div class="grid-2">
+                    <article class="card patent-card reveal">
+                        <div class="patent-card__no">專利號 I941542</div>
+                        <h3>AI 硬體隔離裁決架構</h3>
+                        <ul class="check-list small">
+                            <li>物理隔離安全硬體</li>
+                            <li>確定性硬體裁決</li>
+                            <li>硬體不可回溯證據保全</li>
+                        </ul>
+                        <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
+                    </article>
+                    <article class="card patent-card reveal">
+                        <div class="patent-card__no">專利號 I948767</div>
+                        <h3>AI 帶外安全治理架構</h3>
+                        <ul class="check-list small">
+                            <li>獨立信任邊界與帶外隔離部署</li>
+                            <li>決定性治理裁決與輸出控制</li>
+                            <li>可重放封存與第三方獨立驗證</li>
+                        </ul>
+                        <div class="patent-card__status"><span class="tag tag--green">已獲准</span><span class="tag">美國專利加速審查中</span></div>
+                    </article>
+                </div>
+                <div class="flow-strip reveal">
+                    <span class="flow-strip__node">AI 指令／輸入</span>
+                    <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                    <span class="flow-strip__core">SVG</span>
+                    <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                    <span class="flow-strip__node">授權 Agent 執行</span>
+                    <p class="flow-strip__note">僅放行經 SVG 裁決與許可之指令。人機協同（HITL）治理：人類定義安全規則與 AI Agent 合規政策，可即時中止、介入。</p>
+                </div>
             </div>
         </div>
     </section>
