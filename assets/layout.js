@@ -1,6 +1,7 @@
 /* WesmartAI — shared header, navigation and footer.
    Every page has <div id="site-header"></div> and <div id="site-footer"></div>,
-   and sets <body data-lang="en|zh" data-page="home|report|ceo|other" data-alt="<other-language file>">.
+   and sets <body data-lang="en|zh" data-page="home|report|ceo|agentverdict|other" data-alt="<same page in the other language>">.
+   English pages live in the site root, Chinese pages in zh/ with the same file names, so nav paths are identical for both.
    Edit navigation, contact details and footer text here only. */
 (function () {
   'use strict';
@@ -9,11 +10,11 @@
   var body = document.body;
   var lang = body.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
   var page = body.getAttribute('data-page') || '';
-  var alt = body.getAttribute('data-alt') || (lang === 'zh' ? 'index.html' : 'index2.html');
+  var alt = body.getAttribute('data-alt') || (lang === 'zh' ? '../index.html' : 'zh/index.html');
 
   var T = {
     en: {
-      home: 'index.html', report: 'report.html', ceo: 'founder.html',
+      home: 'index.html', report: 'report.html', ceo: 'ceo.html',
       brandSub: 'WesmartAI Co., Ltd.',
       nav: [
         ['home', 'Home', 'index.html'],
@@ -21,7 +22,7 @@
         ['patents', 'Patents', 'index.html#patents'],
         ['agentverdict', 'AgentVerdict', 'agentverdict.html'],
         ['report', 'Verification Report', 'report.html'],
-        ['ceo', 'CEO', 'founder.html']
+        ['ceo', 'CEO', 'ceo.html']
       ],
       langLabel: '繁體中文',
       tagline: 'AI Governance: every command must pass an independent hardware verdict.',
@@ -35,15 +36,15 @@
       menu: 'Menu'
     },
     zh: {
-      home: 'index2.html', report: 'report2.html', ceo: 'founder2.html',
+      home: 'index.html', report: 'report.html', ceo: 'ceo.html',
       brandSub: '可信智慧整合有限公司',
       nav: [
-        ['home', '首頁', 'index2.html'],
-        ['solution', '產品介紹', 'index2.html#solution'],
-        ['patents', '專利', 'index2.html#patents'],
-        ['agentverdict', 'AgentVerdict', 'agentverdict2.html'],
-        ['report', '驗證報告', 'report2.html'],
-        ['ceo', '執行長', 'founder2.html']
+        ['home', '首頁', 'index.html'],
+        ['solution', '產品介紹', 'index.html#solution'],
+        ['patents', '專利', 'index.html#patents'],
+        ['agentverdict', 'AgentVerdict', 'agentverdict.html'],
+        ['report', '驗證報告', 'report.html'],
+        ['ceo', '執行長', 'ceo.html']
       ],
       langLabel: 'English',
       tagline: 'AI 治理：讓每一道指令，都必須經過獨立硬體裁決',

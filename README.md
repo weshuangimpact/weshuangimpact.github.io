@@ -1,0 +1,59 @@
+# wesmartai.net
+
+可信智慧整合有限公司（WesmartAI）官方網站原始碼，以 GitHub Pages 發布於 https://wesmartai.net 。
+
+## 檔案結構
+
+```
+/
+├─ index.html            首頁（英文）
+├─ agentverdict.html     AgentVerdict 產品頁（英文）
+├─ report.html           SVG 驗證報告（英文）
+├─ ceo.html              執行長介紹（英文）
+├─ zh/                   繁體中文版，檔名與英文版相同
+│  ├─ index.html
+│  ├─ agentverdict.html
+│  ├─ report.html
+│  └─ ceo.html
+├─ assets/
+│  ├─ site.css           全站樣式
+│  ├─ layout.js          共用頁首、導覽、頁尾、語言切換
+│  ├─ img/
+│  │  ├─ ceo-portrait.jpg
+│  │  ├─ svg-module-mobile-robot.jpg
+│  │  └─ svg-chip-integration.jpg
+│  └─ video/
+│     └─ ceo-intro.mp4
+├─ CNAME
+├─ .nojekyll
+└─ README.md
+```
+
+## 命名規則
+
+- 英文版放在根目錄，繁體中文版放在 `zh/`，兩邊檔名相同。
+- 圖片放 `assets/img/`，影片放 `assets/video/`。
+- 檔名一律使用小寫英文，用 `-` 連接，表達內容；不以數字區分語言版本。
+- `zh/` 內的頁面以 `../assets/` 引用共用資源。
+- 每頁都有 `canonical`，並以 `hreflang`（`en`／`zh-Hant`）互相指向另一語言的同一頁。
+
+## 頁面對照表
+
+| 英文 | 繁體中文 | 頁面用途 |
+|---|---|---|
+| `index.html` | `zh/index.html` | 首頁：SVG 矽裁決閘、專利、驗證、合作模式 |
+| `agentverdict.html` | `zh/agentverdict.html` | AgentVerdict 金融版產品頁 |
+| `report.html` | `zh/report.html` | SVG 產品原型驗證報告 |
+| `ceo.html` | `zh/ceo.html` | 執行長介紹與里程碑 |
+
+## 更新紀錄
+
+- 2026-11-30｜全站改版：更新專利與獎項內容，新增共用頁首、導覽與頁尾｜a25e0c0
+- 2026-11-30｜首頁「商業模式」改為「合作模式」｜8101578
+- 2026-12-01｜首頁專利區更新專利號 I948767｜0180358
+- 2026-12-01｜首頁專利卡狀態標籤統一用詞｜e5b2519
+- 2026-12-01｜首頁專利區改為兩條產品線｜3d7dd4f
+- 2026-12-08｜執行長頁新增 2026/12 里程碑｜a51757f
+- 2026-12-20｜執行長頁新增 2026/12 AgentVerdict 金融版 MVP 里程碑｜0b00cdb
+- 2026-12-20｜執行長頁移除 2026/08 AgentVerdict MVP 里程碑｜aa66f3e
+- 2026-12-20｜新增 AgentVerdict 產品頁（中英），導覽與首頁加入連結｜0a3a49d
