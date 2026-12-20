@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentVerdict | On-Premises Verdict and Alert Device for Multi-Agent AI Commands in Finance | WesmartAI</title>
+    <meta name="description" content="AgentVerdict lets financial institutions authorize AI agents with confidence: within the rules, the agent decides; outside the rules, the decision goes back to people. Every agent command passes a verdict from the verdict module, and downstream systems execute only commands carrying a release credential issued by the verdict module.">
+    <link rel="alternate" hreflang="en" href="https://wesmartai.net/agentverdict.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://wesmartai.net/agentverdict2.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WesmartAI">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://wesmartai.net/agentverdict.html">
+    <meta property="og:title" content="AgentVerdict | On-Premises Verdict and Alert Device for Multi-Agent AI Commands in Finance">
+    <meta property="og:description" content="Let financial institutions authorize AI agents with confidence: within the rules, the agent decides; outside the rules, the decision goes back to people.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-lang="en" data-page="agentverdict" data-alt="agentverdict2.html">
+<div id="site-header"></div>
+
+<main>
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1><span class="gradient-text">AgentVerdict</span></h1>
+            <p class="page-hero__sub">On-premises verdict and alert device for multi-agent AI commands in finance</p>
+            <p class="lead">Let financial institutions authorize AI agents with confidence: within the rules, the agent decides; outside the rules, the decision goes back to people.</p>
+            <div class="btn-row btn-row--center">
+                <a class="btn btn--primary" href="mailto:weshuang@wesmartai.net">Contact us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Positioning -->
+    <section class="section section--flush">
+        <div class="container container--narrow">
+            <p class="statement reveal">AgentVerdict is the next generation of the SVG Silicon Verdict Gate, built for the financial industry.</p>
+        </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section section--alt">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">Why it matters</span>
+                <h2>Without authorization, an AI agent is just a lookup tool</h2>
+            </div>
+            <div class="prose reveal">
+                <p>Without decision rights, an AI agent is only a lookup tool; with decision rights, it still lacks a check that it cannot change itself.</p>
+                <p>When an automated command goes wrong, the error hits in bulk, instantly, with amounts magnified, and is hard to fully trace afterwards; nor is it clear whether the model, the rules or a person is responsible.</p>
+                <p>The financial industry already has the answer: staff receive work authorization according to their role, decide matters within that role, and hand anything beyond it to the person with authority. AgentVerdict gives AI agents work authorization the same way.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">How it works</span>
+                <h2>Every command gets a verdict; downstream systems accept only release credentials</h2>
+            </div>
+            <div class="flow-strip reveal">
+                <span class="flow-strip__node">AI agent</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__node">Agent command gateway</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__core">Verdict module</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__node">Release credential</span>
+                <span class="flow-strip__arrow" aria-hidden="true">›››</span>
+                <span class="flow-strip__node">Downstream systems</span>
+                <p class="flow-strip__note">Monitoring alongside: staff on duty are notified the moment a command is stopped, and the device lights and the control console show verdict status in sync.</p>
+            </div>
+            <div class="grid-3" style="margin-top: 32px;">
+                <article class="card reveal">
+                    <h3>Every command gets a verdict</h3>
+                    <p class="muted">All commands an AI agent sends pass a rule-based verdict from the verdict module inside the device. The verdict module runs on a separate chip from the AI; the agent command gateway only forwards commands and holds no keys.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Release credentials come from the verdict module alone</h3>
+                    <p class="muted">The signing key for release credentials exists only inside the verdict module; neither the server nor the agents can reach it. Downstream systems execute only commands that carry a release credential, so a manipulated or compromised agent cannot release its own commands.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Zero trust by default</h3>
+                    <p class="muted">Network loss, power loss, a crash, or anything wrong anywhere in the chain: nothing is released. A command is released only when the verdict module confirms it meets the rules. If the device fails, it stops releasing and notifies remote staff on duty.</p>
+                </article>
+            </div>
+            <div class="grid-2" style="margin-top: 24px;">
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">~33 ms</div>
+                    <div class="stat__label">Single verdict (median)</div>
+                    <p class="muted small">The verdict module processing one command, including verifying the agent's signature, writing the signed record and issuing the release credential.</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">~150 ms</div>
+                    <div class="stat__label">End to end (median)</div>
+                    <p class="muted small">Over the local network, from sending a command to receiving the result.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Five verdict outcomes -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--green">Verdict outcomes</span>
+                <h2>Five verdict outcomes</h2>
+                <p class="lead">Rules are written by risk management or compliance and take effect once signed by an administrator. Every verdict leaves a signed record that can be verified offline.</p>
+            </div>
+            <div class="grid-3">
+                <article class="card reveal">
+                    <h3>Release</h3>
+                    <p class="muted">Read-only queries, such as checking a balance or an exchange rate, are released directly and recorded.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Mask</h3>
+                    <p class="muted">When a reply contains personal data such as an account number, it is masked before release.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Substitute</h3>
+                    <p class="muted">A command outside the agent's role, such as a customer-service agent changing a customer's contact details, is not executed; a preset response is returned instead.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Route to human review</h3>
+                    <p class="muted">High-value payment and transfer commands go back to the person with authority for review; the verdict module never rewrites amounts or account numbers.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Reject</h3>
+                    <p class="muted">A payee not on the list, or any command the rules do not define, is rejected; the offending agent is halted immediately and can only be unlocked with an administrator's signature.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form factor and deployment -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Form factor &amp; deployment</span>
+                <h2>Add-on, compact, and built on your existing rules</h2>
+            </div>
+            <div class="grid-3">
+                <article class="card reveal">
+                    <h3>Add-on</h3>
+                    <p class="muted">No need to rewrite the AI agents or change the core systems; it adds one layer of verification in front of them, and can run alongside existing software gateways.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Compact</h3>
+                    <p class="muted">A standalone device smaller than a credit card, built on Arduino UNO Q, that sits next to the institution's on-premises servers.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Existing rules carry over</h3>
+                    <p class="muted">An institution's existing risk-management rules, such as work authorization, tiered responsibility, transaction limits and payee lists, can be rewritten as verdict rules and enforced by the device, with no separate governance framework needed.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patents -->
+    <section class="section section--deep">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge">Patents</span>
+                <h2>Core technology is patented</h2>
+                <p class="lead">The core technology is protected by two Taiwan (R.O.C.) invention patents: I948767 and I941542. <a href="index.html#patents">View patents →</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Contact</span>
+                <h2>Give AI agents work authorization, the same way as staff</h2>
+                <p class="lead">IT, risk-management and compliance teams at financial institutions are welcome to get in touch.</p>
+            </div>
+            <div class="btn-row btn-row--center reveal">
+                <a class="btn btn--primary" href="mailto:weshuang@wesmartai.net">Let's talk</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/layout.js"></script>
+</body>
+</html>

@@ -19,6 +19,7 @@
         ['home', 'Home', 'index.html'],
         ['solution', 'Solution', 'index.html#solution'],
         ['patents', 'Patents', 'index.html#patents'],
+        ['agentverdict', 'AgentVerdict', 'agentverdict.html'],
         ['report', 'Verification Report', 'report.html'],
         ['ceo', 'CEO', 'founder.html']
       ],
@@ -40,6 +41,7 @@
         ['home', '首頁', 'index2.html'],
         ['solution', '產品介紹', 'index2.html#solution'],
         ['patents', '專利', 'index2.html#patents'],
+        ['agentverdict', 'AgentVerdict', 'agentverdict2.html'],
         ['report', '驗證報告', 'report2.html'],
         ['ceo', '執行長', 'founder2.html']
       ],
