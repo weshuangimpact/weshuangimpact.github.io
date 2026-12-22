@@ -1,0 +1,213 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.800
+AgentVerdict — On-Premises Adjudication and Alert Device for Financial Multi-Agent AI Commands
+
+2
+00:00:05.000 --> 00:00:07.550
+According to the FSC and the bank,
+
+3
+00:00:07.550 --> 00:00:10.100
+Bank SinoPac suffered an external attack
+
+4
+00:00:10.100 --> 00:00:12.650
+Outsiders exploited a system vendor's security settings
+
+5
+00:00:12.650 --> 00:00:15.200
+427 transfers in one batch, NT$41.76 million in total
+
+6
+00:00:15.200 --> 00:00:17.750
+Aftermath: the bank advanced the funds; new app pulled
+
+7
+00:00:17.750 --> 00:00:20.300
+Chair and president apologized; FSC set a report deadline
+
+8
+00:00:20.300 --> 00:00:22.850
+Big US banks: third-party AI agents may only view accounts
+
+9
+00:00:22.850 --> 00:00:25.400
+Finance isn't avoiding AI; it just won't let AI act
+
+10
+00:00:25.400 --> 00:00:28.000
+Afraid to delegate, costly errors, unclear accountability
+
+11
+00:00:28.000 --> 00:00:30.500
+Let financial institutions confidently delegate to AI agents
+
+12
+00:00:30.500 --> 00:00:33.000
+Within the rules, they decide; outside, it goes to humans
+
+13
+00:00:33.000 --> 00:00:36.600
+AI agents run on the institution's on-premises servers
+
+14
+00:00:36.600 --> 00:00:40.300
+Add on one AgentVerdict device
+
+15
+00:00:40.300 --> 00:00:44.000
+Reviews and alerts go to the staff on duty
+
+16
+00:00:44.000 --> 00:00:47.100
+AI agents send commands from the server
+
+17
+00:00:47.100 --> 00:00:50.200
+Every command is adjudicated by the adjudication module
+
+18
+00:00:50.200 --> 00:00:53.400
+The adjudication module runs on a separate chip
+
+19
+00:00:53.400 --> 00:00:56.600
+Only the adjudication module issues release tokens
+
+20
+00:00:56.600 --> 00:00:59.700
+Downstream runs only commands carrying a release token
+
+21
+00:00:59.700 --> 00:01:02.800
+Zero trust by default: if anything is off, nothing passes
+
+22
+00:01:02.800 --> 00:01:06.000
+Failure means no release; loss of contact alerts staff
+
+23
+00:01:06.000 --> 00:01:08.500
+Console replay of recorded on-device test data
+
+24
+00:01:08.500 --> 00:01:11.800
+Commands within the rules are released directly
+
+25
+00:01:11.800 --> 00:01:15.200
+The adjudication module issues the release token
+
+26
+00:01:15.200 --> 00:01:18.500
+Downstream accepts only this token
+
+27
+00:01:18.500 --> 00:01:21.800
+Every adjudication leaves a signed record
+
+28
+00:01:21.800 --> 00:01:25.500
+Beyond delegated authority, escalate to human review
+
+29
+00:01:25.500 --> 00:01:29.200
+High-value commands escalate to human review
+
+30
+00:01:29.200 --> 00:01:32.900
+Released only after the review is approved
+
+31
+00:01:32.900 --> 00:01:36.600
+Outside the rules, it goes back to humans
+
+32
+00:01:36.600 --> 00:01:40.700
+Payee not on the list: rejected
+
+33
+00:01:40.700 --> 00:01:44.800
+The violating agent is stopped on the spot
+
+34
+00:01:44.800 --> 00:01:48.800
+Only an administrator's signature can unlock it
+
+35
+00:01:48.800 --> 00:01:52.900
+Staff on duty are notified the moment it is blocked
+
+36
+00:01:52.900 --> 00:01:57.800
+After an immediate stop, nothing is released
+
+37
+00:01:57.800 --> 00:02:02.800
+Commands sent while stopped are all rejected
+
+38
+00:02:02.800 --> 00:02:07.700
+Resumed after an administrator signs
+
+39
+00:02:07.700 --> 00:02:10.900
+If the device fails, nothing is released
+
+40
+00:02:10.900 --> 00:02:14.100
+Within 1 second, everything is rejected
+
+41
+00:02:14.100 --> 00:02:17.300
+Staff on duty are notified within seconds
+
+42
+00:02:17.300 --> 00:02:20.500
+Loss of contact does not go unnoticed
+
+43
+00:02:20.500 --> 00:02:23.000
+The Gold Lock stays in and locks the current version
+
+44
+00:02:23.000 --> 00:02:25.500
+Updating takes the Silver Key, brought on site
+
+45
+00:02:25.500 --> 00:02:28.000
+Without the Gold Lock and Silver Key, the system cannot be tampered with
+
+46
+00:02:28.000 --> 00:02:30.500
+Four invention patents granted,
+
+47
+00:02:30.500 --> 00:02:34.000
+Patents protect the key steps, from adjudication to the evidence chain
+
+48
+00:02:34.000 --> 00:02:37.300
+Agents are useful only when you dare to delegate
+
+49
+00:02:37.300 --> 00:02:40.600
+Existing risk management rules can be reused
+
+50
+00:02:40.600 --> 00:02:44.000
+Know at once when it happens; trace it clearly later
+
+51
+00:02:44.000 --> 00:02:46.500
+WesmartAI Co., Ltd.
+
+52
+00:02:46.500 --> 00:02:50.000
+Resident at Finnovation Hub @ Kaohsiung
+
+53
+00:02:50.000 --> 00:02:54.000
+Advancing financial AI governance and green-finance validation

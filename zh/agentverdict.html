@@ -29,6 +29,7 @@
             <h1><span class="gradient-text">AgentVerdict</span></h1>
             <p class="page-hero__sub">金融地端 AI 多代理指令之裁決及警示裝置</p>
             <p class="lead">讓金融機構敢授權給 AI 代理——規則內自己決定，規則外交還給人。</p>
+            <p class="muted">用資安等級的手段，做 AI 代理的授權與把關。</p>
             <div class="btn-row btn-row--center">
                 <a class="btn btn--primary" href="mailto:weshuang@wesmartai.net">聯絡洽談</a>
             </div>
@@ -57,8 +58,26 @@
         </div>
     </section>
 
+    <!-- 作品介紹影片 -->
+    <section class="section" id="video">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge">影片</span>
+                <h2>作品介紹影片</h2>
+            </div>
+            <div class="video-frame reveal">
+                <video controls preload="metadata" playsinline poster="../assets/img/agentverdict-intro-poster.jpg">
+                    <source src="../assets/video/agentverdict-intro.mp4" type="video/mp4">
+                    <track kind="subtitles" srclang="zh-Hant" label="中文" src="../assets/video/agentverdict-intro.zh.vtt" default>
+                    <track kind="subtitles" srclang="en" label="English" src="../assets/video/agentverdict-intro.en.vtt">
+                    您的瀏覽器不支援影片播放。
+                </video>
+            </div>
+        </div>
+    </section>
+
     <!-- 怎麼運作 -->
-    <section class="section">
+    <section class="section section--alt">
         <div class="container">
             <div class="section-head reveal">
                 <span class="badge">怎麼運作</span>
@@ -90,23 +109,33 @@
                     <p class="muted">網路斷線、斷電、當機，或任何一環不對勁，一律不放行；只有裁決模組確認符合規則才放行。裝置失效即停止放行，並通知遠端值班人員。</p>
                 </article>
             </div>
-            <div class="grid-2" style="margin-top: 24px;">
+            <div class="grid-4" style="margin-top: 24px;">
                 <article class="card stat reveal">
                     <div class="stat__value gradient-text">約 33 毫秒</div>
                     <div class="stat__label">單筆裁決（中位數）</div>
                     <p class="muted small">裁決模組處理一筆指令，含驗證代理簽章、寫入簽章紀錄與簽發放行憑證。</p>
                 </article>
                 <article class="card stat reveal">
-                    <div class="stat__value gradient-text">約 150 毫秒</div>
+                    <div class="stat__value gradient-text">約 0.2 秒</div>
                     <div class="stat__label">全程完成（中位數）</div>
                     <p class="muted small">經區域網路，從送出指令到收到結果。</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">無一誤放</div>
+                    <div class="stat__label">百萬筆指令壓力測試</div>
+                    <p class="muted small">沒有任何一筆指令被錯誤放行。</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">約 6 年</div>
+                    <div class="stat__label">可使用年數（輕量機種）</div>
+                    <p class="muted small">以每日 1 萬筆指令推算。</p>
                 </article>
             </div>
         </div>
     </section>
 
     <!-- 五種裁決結果 -->
-    <section class="section section--alt">
+    <section class="section">
         <div class="container">
             <div class="section-head reveal">
                 <span class="badge badge--green">裁決結果</span>
@@ -138,27 +167,116 @@
         </div>
     </section>
 
-    <!-- 外型與導入 -->
-    <section class="section">
+    <!-- 導入 -->
+    <section class="section section--alt">
         <div class="container">
             <div class="section-head reveal">
-                <span class="badge">外型與導入</span>
-                <h2>外掛式、輕巧，沿用既有規則</h2>
+                <span class="badge">導入</span>
+                <h2>外掛式，沿用既有規則</h2>
             </div>
-            <div class="grid-3">
+            <div class="grid-2">
                 <article class="card reveal">
                     <h3>外掛式</h3>
                     <p class="muted">不必改寫 AI 代理，核心系統本身也不必改，只在其前加一層驗證；可與既有軟體閘道並存。</p>
-                </article>
-                <article class="card reveal">
-                    <h3>輕巧</h3>
-                    <p class="muted">面積比一張信用卡還小的獨立裝置，搭載 Arduino UNO Q，接在機構地端伺服器旁。</p>
                 </article>
                 <article class="card reveal">
                     <h3>既有規則轉寫沿用</h3>
                     <p class="muted">機構既有的工作授權、分層負責、交易限額、收款名單等風險管理規則，可轉寫成裁決規則，由裝置強制執行，不必另立一套治理制度。</p>
                 </article>
             </div>
+            <div class="callout reveal"><strong>分工：</strong>本產品管的是「AI 代理被授權做什麼」；交易本身是否合規，仍由機構的核心系統把關，兩關都過才執行。</div>
+        </div>
+    </section>
+
+    <!-- 兩個機種 -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">兩個機種</span>
+                <h2>同一個裁決核心，兩個機種</h2>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--green">桌上型</span><span class="tag tag--green">外掛式</span></div>
+                    <h3>輕量機種</h3>
+                    <p class="muted">搭載 Arduino UNO Q，雙晶片分工：處理器當閘道，只轉送、拿不到金鑰；微控制器獨立裁決，並簽發放行憑證。</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">1U 機架式</span><span class="tag">規劃中</span></div>
+                    <h3>高階機種</h3>
+                    <p class="muted">1U 機架式，沿用同一個裁決核心。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 版本鎖定 -->
+    <section class="section section--alt" id="version-lock">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">版本鎖定</span>
+                <h2>防止外部攻擊竄改</h2>
+                <p class="lead">版本鎖定：防止外部攻擊竄改。金鎖（常駐的安全金鑰）常駐，把韌體與規則鎖在目前版本；更新須銀鑰（到場授權的安全金鑰）到場授權；沒有金鎖與銀鑰，系統就無法被竄改；拔除金鎖即停機並通知。</p>
+            </div>
+            <figure class="figure reveal">
+                <img src="../assets/img/agentverdict-version-lock.jpg" width="1600" height="900" loading="lazy" alt="版本鎖定機制示意：金鎖常駐鎖住目前版本；插上銀鑰進入安全模式；金鎖與銀鑰授權同一目標版本、驗簽章後更新；拔走銀鑰恢復放行。">
+                <figcaption>機制示意（擷自作品介紹影片）</figcaption>
+            </figure>
+            <div class="grid-3" style="margin-top: 32px;">
+                <article class="card reveal">
+                    <h3>金鎖</h3>
+                    <p class="muted">常駐。平常插著，把韌體與規則鎖在目前版本；拔除即停機並通知。</p>
+                </article>
+                <article class="card reveal">
+                    <h3>銀鑰</h3>
+                    <p class="muted">到場。更新時才帶到現場授權；更新期間停止放行。</p>
+                </article>
+                <article class="card reveal">
+                    <h3>備援鑰</h3>
+                    <p class="muted">備援。可另行登記，作為備用。</p>
+                </article>
+            </div>
+            <p class="footnote reveal">每一步都有簽章紀錄，目前版本隨時可查。</p>
+        </div>
+    </section>
+
+    <!-- 硬體規格 -->
+    <section class="section" id="hardware">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">硬體規格</span>
+                <h2>輕量機種硬體規格</h2>
+            </div>
+            <div class="table-wrap reveal">
+                <table class="data data--spec">
+                    <thead><tr><th>項目</th><th>型號</th><th>規格與用途</th></tr></thead>
+                    <tbody>
+                        <tr><td>主機</td><td>Arduino UNO Q（2GB）</td><td>雙晶片分工：處理器 Qualcomm Dragonwing QRB2210 當閘道（Debian Linux）；微控制器 ST STM32U585 獨立裁決（Zephyr OS）。2 GB LPDDR4X、16 GB eMMC；板上 8×13 LED 點陣，由裁決模組直接控制。</td></tr>
+                        <tr><td>集線器</td><td>Arduino USB-C 集線器</td><td>有線網路（RJ45）、HDMI、記憶卡槽、PD 供電。</td></tr>
+                        <tr><td>安全金鑰</td><td>金鎖、銀鑰（USB 實體金鑰）</td><td>版本鎖定：防止外部攻擊竄改韌體與規則。</td></tr>
+                        <tr><td>記憶卡</td><td>microSD 32GB</td><td>存放簽章規則與紀錄；以每日 1 萬筆指令計，紀錄約 6 年。</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="btn-row btn-row--center reveal" style="margin-top: 28px;">
+                <a class="btn btn--ghost" href="../assets/agentverdict-compact-hardware-spec.pdf" target="_blank" rel="noopener">下載硬體規格表（PDF）</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 實績與進駐 -->
+    <section class="section section--alt">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge badge--green">實績與進駐</span>
+                <h2>實績與進駐</h2>
+            </div>
+            <ol class="timeline reveal">
+                <li><time>2026.04</time><span>前代產品 SVG 入圍 2026 智慧創新大賞 IC 設計類決賽</span></li>
+                <li><time>2026.07</time><span>入選 TAcc+ 國家級加速器（Batch #9）</span></li>
+                <li><time>2026.11</time><span>通過數位發展部 AI 新銳決選</span></li>
+                <li><time>2026.12</time><span>進駐高雄金融科技創新園區</span></li>
+            </ol>
         </div>
     </section>
 
@@ -167,8 +285,8 @@
         <div class="container container--narrow">
             <div class="section-head reveal">
                 <span class="badge">專利</span>
-                <h2>核心技術已取得專利</h2>
-                <p class="lead">核心技術已取得中華民國發明專利四件：I923536、I934835、I941542、I948767。<a href="index.html#patents">查看專利 →</a></p>
+                <h2>從裁決到證據鏈，關鍵流程都有專利保護</h2>
+                <p class="lead">核心技術已取得中華民國發明專利四件：I923536、I934835、I941542、I948767；四件皆已提出美國專利申請。<a href="index.html#patents">查看專利 →</a></p>
             </div>
         </div>
     </section>

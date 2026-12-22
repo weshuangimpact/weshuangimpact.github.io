@@ -311,3 +311,18 @@ table.data td.value { font-weight: 700; color: var(--green); }
 .section--flush { border-top: 0; padding-top: 64px; }
 .text-strong { color: var(--heading); font-weight: 700; }
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- AgentVerdict: video, figure, spec table ---------- */
+.video-frame video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.figure { margin: 0; }
+.figure img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+.figure figcaption { font-size: 0.85rem; color: var(--faint); margin-top: 10px; text-align: center; }
+table.data--spec td:first-child { font-weight: 700; color: var(--heading); white-space: nowrap; }
+table.data--spec td:nth-child(2) { color: var(--heading); }
+@media (max-width: 640px) {
+  table.data--spec { min-width: 0; }
+  table.data--spec thead { display: none; }
+  table.data--spec tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  table.data--spec tr:last-child { border-bottom: 0; }
+  table.data--spec td { display: block; border-bottom: 0; padding: 4px 16px; }
+}

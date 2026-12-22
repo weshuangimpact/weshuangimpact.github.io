@@ -18,11 +18,17 @@
 ├─ assets/
 │  ├─ site.css           全站樣式
 │  ├─ layout.js          共用頁首、導覽、頁尾、語言切換
+│  ├─ agentverdict-compact-hardware-spec.pdf   AgentVerdict 輕量機種硬體規格表
 │  ├─ img/
+│  │  ├─ agentverdict-intro-poster.jpg
+│  │  ├─ agentverdict-version-lock.jpg
 │  │  ├─ ceo-portrait.jpg
 │  │  ├─ svg-module-mobile-robot.jpg
 │  │  └─ svg-chip-integration.jpg
 │  └─ video/
+│     ├─ agentverdict-intro.mp4
+│     ├─ agentverdict-intro.zh.vtt
+│     ├─ agentverdict-intro.en.vtt
 │     └─ ceo-intro.mp4
 ├─ CNAME
 ├─ .nojekyll
@@ -42,7 +48,7 @@
 | 英文 | 繁體中文 | 頁面用途 |
 |---|---|---|
 | `index.html` | `zh/index.html` | 首頁：SVG 矽裁決閘、專利、驗證、合作模式 |
-| `agentverdict.html` | `zh/agentverdict.html` | AgentVerdict 金融版產品頁 |
+| `agentverdict.html` | `zh/agentverdict.html` | AgentVerdict 金融版產品頁：介紹影片、兩個機種、版本鎖定、硬體規格 |
 | `report.html` | `zh/report.html` | SVG 產品原型驗證報告 |
 | `ceo.html` | `zh/ceo.html` | 執行長介紹與里程碑 |
 

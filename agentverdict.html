@@ -29,6 +29,7 @@
             <h1><span class="gradient-text">AgentVerdict</span></h1>
             <p class="page-hero__sub">On-premises verdict and alert device for multi-agent AI commands in finance</p>
             <p class="lead">Let financial institutions authorize AI agents with confidence: within the rules, the agent decides; outside the rules, the decision goes back to people.</p>
+            <p class="muted">Authorization and control for AI agents, built with security-grade methods.</p>
             <div class="btn-row btn-row--center">
                 <a class="btn btn--primary" href="mailto:weshuang@wesmartai.net">Contact us</a>
             </div>
@@ -57,8 +58,26 @@
         </div>
     </section>
 
+    <!-- Product video -->
+    <section class="section" id="video">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge">Video</span>
+                <h2>Product video</h2>
+            </div>
+            <div class="video-frame reveal">
+                <video controls preload="metadata" playsinline poster="assets/img/agentverdict-intro-poster.jpg">
+                    <source src="assets/video/agentverdict-intro.mp4" type="video/mp4">
+                    <track kind="subtitles" srclang="en" label="English" src="assets/video/agentverdict-intro.en.vtt" default>
+                    <track kind="subtitles" srclang="zh-Hant" label="中文" src="assets/video/agentverdict-intro.zh.vtt">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+
     <!-- How it works -->
-    <section class="section">
+    <section class="section section--alt">
         <div class="container">
             <div class="section-head reveal">
                 <span class="badge">How it works</span>
@@ -90,23 +109,33 @@
                     <p class="muted">Network loss, power loss, a crash, or anything wrong anywhere in the chain: nothing is released. A command is released only when the verdict module confirms it meets the rules. If the device fails, it stops releasing and notifies remote staff on duty.</p>
                 </article>
             </div>
-            <div class="grid-2" style="margin-top: 24px;">
+            <div class="grid-4" style="margin-top: 24px;">
                 <article class="card stat reveal">
                     <div class="stat__value gradient-text">~33 ms</div>
                     <div class="stat__label">Single verdict (median)</div>
                     <p class="muted small">The verdict module processing one command, including verifying the agent's signature, writing the signed record and issuing the release credential.</p>
                 </article>
                 <article class="card stat reveal">
-                    <div class="stat__value gradient-text">~150 ms</div>
+                    <div class="stat__value gradient-text">~0.2 s</div>
                     <div class="stat__label">End to end (median)</div>
                     <p class="muted small">Over the local network, from sending a command to receiving the result.</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">0</div>
+                    <div class="stat__label">Wrongful releases in a 1,000,000-command stress test</div>
+                    <p class="muted small">Not a single command was released in error.</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">~6 years</div>
+                    <div class="stat__label">Service life (Compact model)</div>
+                    <p class="muted small">Estimated at 10,000 commands per day.</p>
                 </article>
             </div>
         </div>
     </section>
 
     <!-- Five verdict outcomes -->
-    <section class="section section--alt">
+    <section class="section">
         <div class="container">
             <div class="section-head reveal">
                 <span class="badge badge--green">Verdict outcomes</span>
@@ -138,27 +167,116 @@
         </div>
     </section>
 
-    <!-- Form factor and deployment -->
-    <section class="section">
+    <!-- Deployment -->
+    <section class="section section--alt">
         <div class="container">
             <div class="section-head reveal">
-                <span class="badge">Form factor &amp; deployment</span>
-                <h2>Add-on, compact, and built on your existing rules</h2>
+                <span class="badge">Deployment</span>
+                <h2>Add-on, and built on your existing rules</h2>
             </div>
-            <div class="grid-3">
+            <div class="grid-2">
                 <article class="card reveal">
                     <h3>Add-on</h3>
                     <p class="muted">No need to rewrite the AI agents or change the core systems; it adds one layer of verification in front of them, and can run alongside existing software gateways.</p>
-                </article>
-                <article class="card reveal">
-                    <h3>Compact</h3>
-                    <p class="muted">A standalone device smaller than a credit card, built on Arduino UNO Q, that sits next to the institution's on-premises servers.</p>
                 </article>
                 <article class="card reveal">
                     <h3>Existing rules carry over</h3>
                     <p class="muted">An institution's existing risk-management rules, such as work authorization, tiered responsibility, transaction limits and payee lists, can be rewritten as verdict rules and enforced by the device, with no separate governance framework needed.</p>
                 </article>
             </div>
+            <div class="callout reveal"><strong>Division of roles:</strong> AgentVerdict governs what an AI agent is authorized to do; whether the transaction itself is compliant is still checked by the institution's core systems. A command is executed only when it passes both.</div>
+        </div>
+    </section>
+
+    <!-- Two models -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Two models</span>
+                <h2>One verdict core, two models</h2>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--green">Desktop</span><span class="tag tag--green">Add-on</span></div>
+                    <h3>Compact model</h3>
+                    <p class="muted">Built on Arduino UNO Q with a dual-chip split: the processor acts as the gateway, only forwarding commands and never holding keys; the microcontroller issues verdicts independently and signs the release credentials.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">1U rack-mount</span><span class="tag">Planned</span></div>
+                    <h3>High-end model (planned)</h3>
+                    <p class="muted">1U rack-mount, using the same verdict core.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Version lock -->
+    <section class="section section--alt" id="version-lock">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">Version lock</span>
+                <h2>Stops outside attacks from tampering</h2>
+                <p class="lead">Version lock: stops outside attacks from tampering. The Gold Lock (the resident security key) stays in place, locking the firmware and rules to the current version; updates require the Silver Key (the on-site authorization security key) to be brought on site to authorize them; without the Gold Lock and Silver Key, the system cannot be tampered with; removing the Gold Lock stops the device and raises an alert.</p>
+            </div>
+            <figure class="figure reveal">
+                <img src="assets/img/agentverdict-version-lock.jpg" width="1600" height="900" loading="lazy" alt="Version lock mechanism: the Gold Lock stays in place and locks the current version; inserting the Silver Key enters safe mode; both keys approve the same target version and the update is verified; removing the Silver Key resumes operation.">
+                <figcaption>Mechanism illustration (from the product video)</figcaption>
+            </figure>
+            <div class="grid-3" style="margin-top: 32px;">
+                <article class="card reveal">
+                    <h3>Gold Lock</h3>
+                    <p class="muted">Resident. Stays plugged in, locking the firmware and rules to the current version; removing it stops the device and raises an alert.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Silver Key</h3>
+                    <p class="muted">On site. Brought in only to authorize an update; releases are paused during the update.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Spare Key</h3>
+                    <p class="muted">Backup. Can be registered separately as a spare.</p>
+                </article>
+            </div>
+            <p class="footnote reveal">Every step is signed and logged; the current version can be checked at any time.</p>
+        </div>
+    </section>
+
+    <!-- Hardware -->
+    <section class="section" id="hardware">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Hardware</span>
+                <h2>Compact model hardware</h2>
+            </div>
+            <div class="table-wrap reveal">
+                <table class="data data--spec">
+                    <thead><tr><th>Item</th><th>Model</th><th>Specifications and role</th></tr></thead>
+                    <tbody>
+                        <tr><td>Main unit</td><td>Arduino UNO Q (2GB)</td><td>Dual-chip split: a Qualcomm Dragonwing QRB2210 processor acts as the gateway (Debian Linux); an ST STM32U585 microcontroller issues verdicts independently (Zephyr OS). 2 GB LPDDR4X, 16 GB eMMC; on-board 8×13 LED matrix driven directly by the verdict module.</td></tr>
+                        <tr><td>Hub</td><td>Arduino USB-C Hub</td><td>Wired Ethernet (RJ45), HDMI, memory card slot, PD power.</td></tr>
+                        <tr><td>Security keys</td><td>Gold Lock and Silver Key (USB hardware keys)</td><td>Version lock: stops outside attacks from tampering with firmware and rules.</td></tr>
+                        <tr><td>Memory card</td><td>microSD 32GB</td><td>Stores signed rules and records; about 6 years of records at 10,000 commands per day.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="btn-row btn-row--center reveal" style="margin-top: 28px;">
+                <a class="btn btn--ghost" href="assets/agentverdict-compact-hardware-spec.pdf" target="_blank" rel="noopener">Download hardware spec sheet (PDF, Chinese)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Track record and residency -->
+    <section class="section section--alt">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge badge--green">Track record</span>
+                <h2>Track record and residency</h2>
+            </div>
+            <ol class="timeline reveal">
+                <li><time>2026.04</time><span>Predecessor product SVG: finalist, IC Design category, 2026 Best AI Awards, Ministry of Economic Affairs (MOEA)</span></li>
+                <li><time>2026.07</time><span>Selected for Taiwan Accelerator Plus (TAcc+), Batch #9</span></li>
+                <li><time>2026.11</time><span>Passed the final selection of AI 新銳, a program for emerging AI startups run by the Administration for Digital Industries (ADI), Ministry of Digital Affairs (MODA)</span></li>
+                <li><time>2026.12</time><span>Resident at Finnovation Hub @ Kaohsiung</span></li>
+            </ol>
         </div>
     </section>
 
@@ -167,8 +285,8 @@
         <div class="container container--narrow">
             <div class="section-head reveal">
                 <span class="badge">Patents</span>
-                <h2>Core technology is patented</h2>
-                <p class="lead">The core technology is protected by four Taiwan (R.O.C.) invention patents: I923536, I934835, I941542 and I948767. <a href="index.html#patents">View patents →</a></p>
+                <h2>From verdicts to the evidence chain, key processes are patent-protected</h2>
+                <p class="lead">The core technology is protected by four Taiwan (R.O.C.) invention patents: I923536, I934835, I941542 and I948767; U.S. patent applications have been filed for all four. <a href="index.html#patents">View patents →</a></p>
             </div>
         </div>
     </section>
