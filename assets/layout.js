@@ -1,6 +1,6 @@
 /* WesmartAI — shared header, navigation and footer.
    Every page has <div id="site-header"></div> and <div id="site-footer"></div>,
-   and sets <body data-lang="en|zh" data-page="home|report|ceo|agentverdict|other" data-alt="<same page in the other language>">.
+   and sets <body data-lang="en|zh" data-page="home|report|ceo|agentverdict|gdo|other" data-alt="<same page in the other language>">.
    English pages live in the site root, Chinese pages in zh/ with the same file names, so nav paths are identical for both.
    Edit navigation, contact details and footer text here only. */
 (function () {
@@ -21,6 +21,7 @@
         ['solution', 'Solution', 'index.html#solution'],
         ['patents', 'Patents', 'index.html#patents'],
         ['agentverdict', 'AgentVerdict', 'agentverdict.html'],
+        ['gdo', 'GDO', 'gdo.html'],
         ['report', 'Verification Report', 'report.html'],
         ['ceo', 'CEO', 'ceo.html']
       ],
@@ -43,6 +44,7 @@
         ['solution', '產品介紹', 'index.html#solution'],
         ['patents', '專利', 'index.html#patents'],
         ['agentverdict', 'AgentVerdict', 'agentverdict.html'],
+        ['gdo', 'GDO', 'gdo.html'],
         ['report', '驗證報告', 'report.html'],
         ['ceo', '執行長', 'ceo.html']
       ],

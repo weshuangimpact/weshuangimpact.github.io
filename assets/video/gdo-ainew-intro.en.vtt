@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:06.532
+WesmartAI, together with NVIDIA: our demonstrated result from the AI 新銳 selection, the SVG Silicon Verdict Gate.
+
+2
+00:00:06.572 --> 00:00:10.789
+Today, robot behavior trees rely on hand-writing and trial and error on real robots;
+
+3
+00:00:10.829 --> 00:00:13.070
+a single task takes 8 to 16 hours.
+
+4
+00:00:13.110 --> 00:00:16.807
+Once an AI command is wrong, there is no mechanism that can forcibly stop it.
+
+5
+00:00:16.847 --> 00:00:20.694
+In four steps, we go from a semantic goal to hardware gatekeeping.
+
+6
+00:00:20.734 --> 00:00:23.835
+Step 1: GDO replaces hand-written behavior trees.
+
+7
+00:00:23.875 --> 00:00:26.742
+From one photo of the site plus a semantic goal,
+
+8
+00:00:26.782 --> 00:00:30.762
+AI identifies objects, breaks down the goal and automatically generates a behavior tree,
+
+9
+00:00:30.802 --> 00:00:32.999
+then runs a pre-check and a quick preview.
+
+10
+00:00:33.039 --> 00:00:35.663
+But this is still only a candidate behavior tree.
+
+11
+00:00:35.703 --> 00:00:39.071
+Step 2: GDO runs independently, with an interface reserved;
+
+12
+00:00:39.111 --> 00:00:44.493
+the next step is to connect to NVIDIA Isaac Sim for exhaustive Sim-to-Real simulation to find the safety boundaries.
+
+13
+00:00:44.533 --> 00:00:50.572
+Step 3: the Policy produced by the exhaustive simulation, that is, the whitelist rules, is written into the SVG hardware.
+
+14
+00:00:50.612 --> 00:00:54.410
+Step 4: one million consecutive stress-test runs, zero missed violations.
+
+15
+00:00:54.450 --> 00:00:58.813
+Development time is cut from 8–16 hours to 3–5 minutes.
+
+16
+00:00:58.853 --> 00:01:01.095
+Next step: into real-robot field sites.
+
+17
+00:01:01.135 --> 00:01:05.030
+Four invention patents granted. We welcome collaboration.

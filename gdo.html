@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDO | Goal-Driven Optimization Agent System | WesmartAI</title>
+    <meta name="description" content="GDO (Goal-Driven Optimization): one photo of the site plus a one-sentence goal, and AI automatically generates the robot behavior tree. Pre-check and preview it in a 3D sandbox first, then move on to downstream validation.">
+    <link rel="canonical" href="https://wesmartai.net/gdo.html">
+    <link rel="alternate" hreflang="en" href="https://wesmartai.net/gdo.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://wesmartai.net/zh/gdo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WesmartAI">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://wesmartai.net/gdo.html">
+    <meta property="og:title" content="GDO | Goal-Driven Optimization Agent System">
+    <meta property="og:description" content="One photo of the site, plus a one-sentence goal: AI automatically generates the robot behavior tree.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-lang="en" data-page="gdo" data-alt="zh/gdo.html">
+<div id="site-header"></div>
+
+<main>
+    <!-- Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1><span class="gradient-text">GDO</span></h1>
+            <p class="page-hero__sub">Goal-Driven Optimization agent system</p>
+            <p class="lead">One photo of the site, plus a one-sentence goal: AI automatically generates the robot behavior tree.</p>
+            <p class="muted">Replaces hand-writing and trial and error on real robots: pre-check and preview in a 3D sandbox first, then move on to downstream validation.</p>
+            <div class="btn-row btn-row--center">
+                <a class="btn btn--primary" href="#trial">Try it online</a>
+                <a class="btn btn--ghost" href="#video">Watch the results video</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background -->
+    <section class="section section--alt" id="background">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">Background</span>
+                <h2>From the 2026 AI 新銳 selection</h2>
+                <p class="lead">GDO is one of the demonstrated results of WesmartAI’s entry in the 2026 AI 新銳 selection, a program for emerging AI startups run by the Administration for Digital Industries (ADI), Ministry of Digital Affairs (MODA). The partner company is NVIDIA, and the proposal field is Physical AI / smart manufacturing. The entry passed the final selection in November 2026.</p>
+                <p class="muted">Project name: SVG (Silicon Verdict Gate), a silicon verdict gate for AI hallucinated commands. The project addresses two pain points:</p>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">Pain point 1</span></div>
+                    <h3>Behavior trees are written by hand and tested on real robots</h3>
+                    <p class="muted">Robot behavior trees rely on hand-writing and trial and error on real robots; a single task takes 8–16 hours.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--green">Pain point 2</span></div>
+                    <h3>No mechanism to forcibly stop a wrong command</h3>
+                    <p class="muted">Once an AI command is wrong, there is no mechanism that can forcibly stop it.</p>
+                </article>
+            </div>
+            <div class="callout reveal"><strong>Division of roles:</strong> GDO handles pain point 1 (software side, generating behavior trees automatically); the SVG Silicon Verdict Gate handles pain point 2 (hardware-side gatekeeping). This page covers GDO; for SVG, see the <a href="index.html">home page</a> and the <a href="report.html">SVG verification report</a>.</div>
+        </div>
+    </section>
+
+    <!-- Results video -->
+    <section class="section" id="video">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge">Video</span>
+                <h2>Results video</h2>
+            </div>
+            <div class="video-frame reveal">
+                <video controls preload="metadata" playsinline poster="assets/img/gdo-ainew-intro-poster.jpg">
+                    <source src="assets/video/gdo-ainew-intro.mp4" type="video/mp4">
+                    <track kind="subtitles" srclang="en" label="English" src="assets/video/gdo-ainew-intro.en.vtt" default>
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <p class="footnote reveal">This video presents our results from the 2026 AI 新銳 selection. The narration (in Chinese) is a synthetic voice.</p>
+        </div>
+    </section>
+
+    <!-- Four steps -->
+    <section class="section section--alt" id="steps">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Four steps</span>
+                <h2>From semantic goal to hardware gatekeeping</h2>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">Step 1</span></div>
+                    <h3>GDO replaces hand-written behavior trees</h3>
+                    <p class="muted">From one photo of the site plus a semantic goal, AI identifies objects, breaks down the goal and automatically generates a behavior tree, then runs a pre-check and a quick preview. At this point it is still only a candidate behavior tree.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">Step 2</span><span class="tag ">Next step</span></div>
+                    <h3>Interface reserved for simulation</h3>
+                    <p class="muted">GDO runs independently, with an interface reserved. Next step: connect to NVIDIA Isaac Sim for exhaustive Sim-to-Real simulation to find the safety boundaries.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">Step 3</span></div>
+                    <h3>Policy written into SVG hardware</h3>
+                    <p class="muted">Write the Policy (whitelist rules) produced by the exhaustive simulation into the SVG hardware.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">Step 4</span></div>
+                    <h3>Continuous stress test</h3>
+                    <p class="muted">One million consecutive stress-test runs, zero missed violations.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online trial -->
+    <section class="section" id="trial">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--green">Online trial</span>
+                <h2>Try GDO in your browser</h2>
+                <p class="lead">The trial is a pure web page. You need your own Google Gemini API key; the key stays in your own browser.</p>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <h3>Online trial (GitHub Pages)</h3>
+                    <p class="muted">Open the trial directly in your browser (interface in Chinese).</p>
+                    <a class="btn btn--primary" href="https://wesmartai.net/GDO-Agent/" target="_blank" rel="noopener">Open the trial ↗</a>
+                </article>
+                <article class="card reveal">
+                    <h3>Source code (GitHub)</h3>
+                    <p class="muted">View the source code and documentation of the trial.</p>
+                    <a class="btn btn--ghost" href="https://github.com/weshuangimpact/GDO-Agent" target="_blank" rel="noopener">Go to GitHub ↗</a>
+                </article>
+            </div>
+            <div class="grid-2" style="margin-top: 32px;">
+                <figure class="figure reveal">
+                    <img src="assets/img/gdo-trial-main.jpg" width="1130" height="660" loading="lazy" alt="Main page of the GDO trial: system configuration and inputs on the left, the five-step pipeline on the right.">
+                    <figcaption>Trial main page (interface in Chinese)</figcaption>
+                </figure>
+                <figure class="figure reveal">
+                    <img src="assets/img/gdo-trial-sandbox.jpg" width="1440" height="840" loading="lazy" alt="3D sandbox preview in the GDO trial: running the pick-up tasks of a built-in example, with the task timeline on the right.">
+                    <figcaption>3D sandbox preview (built-in example task)</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results in numbers -->
+    <section class="section section--alt" id="results">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--green">Results</span>
+                <h2>Results in numbers</h2>
+            </div>
+            <div class="grid-3">
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">3–5 min</div>
+                    <div class="stat__label">Behavior tree development time</div>
+                    <p class="muted small">Previously 8–16 hours.</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">111 ns</div>
+                    <div class="stat__label">SVG hardware interception response</div>
+                    <p class="muted small">Hardware-side gatekeeping by the SVG Silicon Verdict Gate.</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">0</div>
+                    <div class="stat__label">Missed violations in 1,000,000 consecutive stress-test runs</div>
+                    <p class="muted small">Test result of the SVG Silicon Verdict Gate.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Limits of use -->
+    <section class="section">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">Limits of use</span>
+                <h2>A candidate result: validate before using a real robot</h2>
+            </div>
+            <div class="prose reveal">
+                <p>GDO produces candidate behavior trees and 3D sandbox previews. They cannot be used directly as the basis for running a real robot; validation under on-site conditions is still required first.</p>
+                <p>For license terms, see the <a href="https://github.com/weshuangimpact/GDO-Agent/blob/main/LICENSE.md" target="_blank" rel="noopener">LICENSE in the GitHub repo</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">Contact</span>
+                <h2>Start with a one-sentence goal</h2>
+                <p class="lead">If you are interested in GDO or the SVG Silicon Verdict Gate, you are welcome to get in touch.</p>
+            </div>
+            <div class="btn-row btn-row--center reveal">
+                <a class="btn btn--primary" href="mailto:weshuang@wesmartai.net">Let's talk</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/layout.js"></script>
+</body>
+</html>

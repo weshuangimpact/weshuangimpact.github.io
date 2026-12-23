@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDO｜目標自優化代理系統（Goal-Driven Optimization）｜WesmartAI</title>
+    <meta name="description" content="GDO（Goal-Driven Optimization）目標自優化代理系統：一張現場照片，加一句目標，AI 自動產生機器人行為樹；先在 3D 沙盒預檢與預覽，再往下游驗證。">
+    <link rel="canonical" href="https://wesmartai.net/zh/gdo.html">
+    <link rel="alternate" hreflang="en" href="https://wesmartai.net/gdo.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://wesmartai.net/zh/gdo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WesmartAI">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://wesmartai.net/zh/gdo.html">
+    <meta property="og:title" content="GDO｜目標自優化代理系統（Goal-Driven Optimization）">
+    <meta property="og:description" content="一張現場照片，加一句目標，AI 自動產生機器人行為樹。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="zh" data-page="gdo" data-alt="../gdo.html">
+<div id="site-header"></div>
+
+<main>
+    <!-- 主視覺 -->
+    <section class="page-hero">
+        <div class="container">
+            <h1><span class="gradient-text">GDO</span></h1>
+            <p class="page-hero__sub">Goal-Driven Optimization　目標自優化代理系統</p>
+            <p class="lead">一張現場照片，加一句目標，AI 自動產生機器人行為樹。</p>
+            <p class="muted">取代人工撰寫與實機試錯，先在 3D 沙盒預檢與預覽，再往下游驗證。</p>
+            <div class="btn-row btn-row--center">
+                <a class="btn btn--primary" href="#trial">線上試用</a>
+                <a class="btn btn--ghost" href="#video">觀看成果影片</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 緣由 -->
+    <section class="section section--alt" id="background">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">緣由</span>
+                <h2>115 年 AI 新銳選拔</h2>
+                <p class="lead">GDO 是可信智慧整合參加「115 年 AI 新銳選拔」（數位發展部數位產業署）的實證成果之一，合作大廠為 NVIDIA，提案領域為 Physical AI／智慧製造；2026 年 11 月通過決審。</p>
+                <p class="muted">計畫名稱：SVG (Silicon Verdict Gate) 矽 AI 幻覺指令裁決閘。這個計畫要解決兩個痛點：</p>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">痛點一</span></div>
+                    <h3>行為樹靠人工撰寫、實機試錯</h3>
+                    <p class="muted">機器人的行為樹靠人工撰寫、實機試錯，一個任務要 8～16 小時。</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--green">痛點二</span></div>
+                    <h3>指令下錯，沒有機制強制擋下</h3>
+                    <p class="muted">AI 指令一旦下錯，沒有機制能強制擋下。</p>
+                </article>
+            </div>
+            <div class="callout reveal"><strong>分工：</strong>GDO 處理痛點一（軟體端，自動產生行為樹）；SVG 矽裁決閘處理痛點二（硬體端把關）。本頁介紹 GDO；SVG 請見<a href="index.html">首頁</a>與 <a href="report.html">SVG 驗證報告</a>。</div>
+        </div>
+    </section>
+
+    <!-- 成果介紹影片 -->
+    <section class="section" id="video">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge">影片</span>
+                <h2>成果介紹影片</h2>
+            </div>
+            <div class="video-frame reveal">
+                <video controls preload="metadata" playsinline poster="../assets/img/gdo-ainew-intro-poster.jpg">
+                    <source src="../assets/video/gdo-ainew-intro.mp4" type="video/mp4">
+                    您的瀏覽器不支援影片播放。
+                </video>
+            </div>
+            <p class="footnote reveal">本影片為 115 年 AI 新銳選拔成果介紹；旁白為合成語音。</p>
+        </div>
+    </section>
+
+    <!-- 四個步驟 -->
+    <section class="section section--alt" id="steps">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">四個步驟</span>
+                <h2>從語意目標到硬體把關</h2>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">第一步</span></div>
+                    <h3>GDO 取代人工寫行為樹</h3>
+                    <p class="muted">一張現場照片加一個語意目標，AI 辨識物件、拆解目標，自動產生行為樹，並先做預檢與快速預覽。這時還只是一段候選行為樹。</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">第二步</span><span class="tag ">下一步</span></div>
+                    <h3>預留接口，對接模擬</h3>
+                    <p class="muted">GDO 獨立運作，並預留接口；下一步對接 NVIDIA Isaac Sim，做 Sim-to-Real 窮舉模擬，找出安全邊界。</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">第三步</span></div>
+                    <h3>Policy 寫入 SVG 硬體</h3>
+                    <p class="muted">把窮舉模擬產出的 Policy（白名單規則），寫入 SVG 硬體。</p>
+                </article>
+                <article class="card reveal">
+                    <div class="tag-cloud" style="margin-bottom: 14px;"><span class="tag tag--blue">第四步</span></div>
+                    <h3>連續壓力測試</h3>
+                    <p class="muted">一百萬次連續壓力測試，零漏判。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 線上試用 -->
+    <section class="section" id="trial">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--green">線上試用</span>
+                <h2>在瀏覽器裡試用 GDO</h2>
+                <p class="lead">試用版為純網頁，需自備 Google Gemini API 金鑰；金鑰只留在自己的瀏覽器。</p>
+            </div>
+            <div class="grid-2">
+                <article class="card reveal">
+                    <h3>線上試用（GitHub Pages）</h3>
+                    <p class="muted">直接在瀏覽器開啟試用版。</p>
+                    <a class="btn btn--primary" href="https://wesmartai.net/GDO-Agent/" target="_blank" rel="noopener">開啟試用版 ↗</a>
+                </article>
+                <article class="card reveal">
+                    <h3>原始碼（GitHub）</h3>
+                    <p class="muted">查看試用版的原始碼與使用說明。</p>
+                    <a class="btn btn--ghost" href="https://github.com/weshuangimpact/GDO-Agent" target="_blank" rel="noopener">前往 GitHub ↗</a>
+                </article>
+            </div>
+            <div class="grid-2" style="margin-top: 32px;">
+                <figure class="figure reveal">
+                    <img src="../assets/img/gdo-trial-main.jpg" width="1130" height="660" loading="lazy" alt="GDO 試用版主頁：左側為系統配置與環境輸入，右側為五個步驟的執行管線。">
+                    <figcaption>試用版主頁</figcaption>
+                </figure>
+                <figure class="figure reveal">
+                    <img src="../assets/img/gdo-trial-sandbox.jpg" width="1440" height="840" loading="lazy" alt="GDO 試用版的 3D 沙盒預覽：執行內建範例的夾取任務，右側為任務時間軸。">
+                    <figcaption>3D 沙盒預覽（內建範例任務）</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成果數字 -->
+    <section class="section section--alt" id="results">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge badge--green">成果數字</span>
+                <h2>實證成果</h2>
+            </div>
+            <div class="grid-3">
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">3～5 分鐘</div>
+                    <div class="stat__label">行為樹開發工時</div>
+                    <p class="muted small">原本 8～16 小時。</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">111 奈秒</div>
+                    <div class="stat__label">SVG 硬體攔截反應</div>
+                    <p class="muted small">由 SVG 矽裁決閘在硬體端把關。</p>
+                </article>
+                <article class="card stat reveal">
+                    <div class="stat__value gradient-text">零漏判</div>
+                    <div class="stat__label">連續 100 萬次壓力測試</div>
+                    <p class="muted small">SVG 矽裁決閘的測試結果。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 使用邊界 -->
+    <section class="section">
+        <div class="container container--narrow">
+            <div class="section-head reveal">
+                <span class="badge badge--amber">使用邊界</span>
+                <h2>候選結果，實機前仍需驗證</h2>
+            </div>
+            <div class="prose reveal">
+                <p>GDO 產出的是候選行為樹與 3D 沙盒預覽結果，不能直接當作上機依據；實機前仍需依現場條件驗證。</p>
+                <p>授權條款見 <a href="https://github.com/weshuangimpact/GDO-Agent/blob/main/LICENSE.md" target="_blank" rel="noopener">GitHub repo 的 LICENSE</a>。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡 -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="badge">聯絡</span>
+                <h2>從一句目標開始</h2>
+                <p class="lead">對 GDO 或 SVG 矽裁決閘有興趣，歡迎與我們聯絡。</p>
+            </div>
+            <div class="btn-row btn-row--center reveal">
+                <a class="btn btn--primary" href="mailto:weshuang@wesmartai.net">歡迎洽談合作</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/layout.js"></script>
+</body>
+</html>

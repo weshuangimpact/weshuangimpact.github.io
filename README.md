@@ -8,11 +8,13 @@
 /
 ├─ index.html            首頁（英文）
 ├─ agentverdict.html     AgentVerdict 產品頁（英文）
+├─ gdo.html              GDO 產品頁（英文）
 ├─ report.html           SVG 驗證報告（英文）
 ├─ ceo.html              執行長介紹（英文）
 ├─ zh/                   繁體中文版，檔名與英文版相同
 │  ├─ index.html
 │  ├─ agentverdict.html
+│  ├─ gdo.html
 │  ├─ report.html
 │  └─ ceo.html
 ├─ assets/
@@ -23,13 +25,18 @@
 │  │  ├─ agentverdict-intro-poster.jpg
 │  │  ├─ agentverdict-version-lock.jpg
 │  │  ├─ ceo-portrait.jpg
+│  │  ├─ gdo-ainew-intro-poster.jpg
+│  │  ├─ gdo-trial-main.jpg
+│  │  ├─ gdo-trial-sandbox.jpg
 │  │  ├─ svg-module-mobile-robot.jpg
 │  │  └─ svg-chip-integration.jpg
 │  └─ video/
 │     ├─ agentverdict-intro.mp4
 │     ├─ agentverdict-intro.zh.vtt
 │     ├─ agentverdict-intro.en.vtt
-│     └─ ceo-intro.mp4
+│     ├─ ceo-intro.mp4
+│     ├─ gdo-ainew-intro.mp4
+│     └─ gdo-ainew-intro.en.vtt
 ├─ CNAME
 ├─ .nojekyll
 └─ README.md
@@ -49,6 +56,7 @@
 |---|---|---|
 | `index.html` | `zh/index.html` | 首頁：SVG 矽裁決閘、專利、驗證、合作模式 |
 | `agentverdict.html` | `zh/agentverdict.html` | AgentVerdict 金融版產品頁：介紹影片、兩個機種、版本鎖定、硬體規格 |
+| `gdo.html` | `zh/gdo.html` | GDO 產品頁：AI 新銳緣由、成果介紹影片、四個步驟、線上試用 |
 | `report.html` | `zh/report.html` | SVG 產品原型驗證報告 |
 | `ceo.html` | `zh/ceo.html` | 執行長介紹與里程碑 |
 
